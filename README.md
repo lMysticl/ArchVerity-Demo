@@ -2,19 +2,31 @@
 
 **Your service compiles. Does the service calling it still work?**
 
-**[ArchVerity in pictures · Наглядный гид на русском](docs/VISUAL_GUIDE_RU.md)** — see a real break, open both files, then check the repair. For a particular action, open the [feature and command index for 6.1.3](docs/FEATURE_CATALOG_RU.md). The native screens are labelled with their capture version.
+ArchVerity compares supported Spring contracts with a Git base in IntelliJ IDEA.
+Use local analysis to inspect the affected consumer and both source locations,
+or let your coding agent ask ArchVerity for that evidence through IntelliJ IDEA’s
+MCP server on the modern package. Unresolved findings still need review; keep
+your runtime tests.
 
 The original **ArchVerity 5.8.2** labs use synthetic Java/Spring services.
 The picture guide covers 6.1.3 and includes examples captured
 with 6.1.0. You can try the static contract scenarios without starting a
 broker or a database.
 
-**[Start the guided tour →](docs/PRODUCT_TOUR_EN.md)** ·
-**[Пошаговый маршрут на русском →](docs/PRODUCT_TOUR_RU.md)** ·
-[Install / 14-day trial](https://plugins.jetbrains.com/plugin/34234-archverity)
+**[Try one known contract break](#start-with-a-compiling-contract-mismatch)** ·
+[Install / 14-day trial](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker)
 
-**Latest Stable · November 6, 2026.** [What changed in 6.1.3 (Russian)](docs/VISUAL_GUIDE_RU.md#whats-new). Download [6.1.3 for modern IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1213640)
-or [6.1.3-2024.3, IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1213641).
+**[ArchVerity in pictures · Наглядный гид на русском](docs/VISUAL_GUIDE_RU.md)** — see a real break, open both files, then check the repair. For a particular action, open the [feature and command index for 6.1.3](docs/FEATURE_CATALOG_RU.md). The native screens are labelled with their capture version.
+
+**[Start the guided tour →](docs/PRODUCT_TOUR_EN.md)** ·
+**[Пошаговый маршрут на русском →](docs/PRODUCT_TOUR_RU.md)**
+
+**Latest stable: 7.3.0.** Download
+[7.3.0 for modern IntelliJ IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1233969)
+(builds `253.33813.55–263.*`) or
+[7.3.0-2024.3 for IntelliJ IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1233970)
+(builds `243.21565.193–243.*`).
+[What changed in 6.1.3 (historical; Russian)](docs/VISUAL_GUIDE_RU.md#whats-new).
 The original labs used [5.8.2, modern](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206577)
 and [5.8.2-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206580).
 The legacy package has no ArchVerity MCP tools or modern IDE-assisted commit check.
@@ -28,16 +40,17 @@ a network. This repository includes examples, not a plugin binary or licence.
 ```powershell
 git clone https://github.com/lMysticl/ArchVerity-Demo.git
 cd ArchVerity-Demo
-python -B -X utf8 suite-support/check_suite.py
 python -B -X utf8 suite-support/prepare_project.py --project first-result --output ../archverity-first-demo
 ```
 
 Open **the new `archverity-first-demo` folder** as a Gradle project with JDK 21.
 Finish import/indexing. Compile with `.\gradlew.bat classes` (`./gradlew classes`
-on Linux/macOS), then open **ArchVerity → Map → Analyze Project**, followed by **Problems**.
-The Feign client sends POST; the provider accepts PUT. Open the finding and both
-source files, change the caller to PUT, save and refresh analysis. That mismatch
-should disappear. Restore POST to confirm it returns.
+on Linux/macOS), then open **ArchVerity → Map → Scan Project → Problems**.
+Older recordings use **Analyze Project**. Find **HTTP method mismatch
+(AFG-HTTP-001)**: the Feign client sends POST while the provider accepts PUT.
+Inspect both source locations, change `@PostMapping` to `@PutMapping` on the
+caller, and rescan. The mismatch should disappear. Restore POST and scan again
+to confirm it returns.
 [Exact files, expected result and recovery](projects/first-result/README.md).
 
 ## See what the current product adds
@@ -55,7 +68,7 @@ tours below keep their original 5.8.2 scope.
 | Can a Spring Boot upgrade change our JSON without an API edit? | [New Boot upgrade lab: real mappers, four risks and explicit fixes](projects/boot-upgrade/README.md) |
 | When does an ordinary Spring Boot Kafka payload change break its reader? | [Boot 3.5/4 wire chain, customization control and historical reader](projects/kafka-boot-lab/README.md) |
 | What can I show a teammate? | [Copy for my team, review export, registry and recorded CI check](docs/PRODUCT_TOUR_EN.md#4-leave-with-something-your-team-can-use) |
-| Can my coding agent check the other service before committing? | [All 19 MCP tools and a before/after workflow](docs/MCP_TOUR_RU.md) |
+| Can my coding agent check the other service before committing? | [Recorded MCP before/after workflow (historical 19-tool guide)](docs/MCP_TOUR_RU.md); the [current modern package](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker) lists 23 tools |
 
 ## Choose the lab for your work
 
@@ -81,10 +94,10 @@ tours below keep their original 5.8.2 scope.
 recorded with **5.0** ([original MP4 file](docs/media/archverity-5.0-route-break.mp4)). The [HTTP article/video](docs/FIRST_RESULT_ARTICLE_RU.md)
 and [Kafka profiles article/video](docs/KAFKA_PROFILES_ARTICLE_RU.md) were recorded
 with **3.0.4**. These are historical demonstrations, not recordings of 5.8.2.
-The current tour covers the newer actions. [Kafka's six inspectable exports](docs/evidence/kafka-3.0.4/README.md)
+The versioned tours linked above cover newer actions. [Kafka's six inspectable exports](docs/evidence/kafka-3.0.4/README.md)
 retain their original identities.
 
-**Following an older recording?** The five current primary tabs are **Changes, Map,
+**Following an older recording?** The five primary tabs in the 5.8.2 tour are **Changes, Map,
 Problems, Agents and Tools**. Changes opens with Summary (the answer) and Details
 (changed contracts and both source locations). Use this map for older names:
 
