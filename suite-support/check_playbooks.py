@@ -72,6 +72,7 @@ def validate(data, entry_points, root=ROOT):
 
 def guides(data, entry_points):
     lines = ["# Все функции ArchVerity: демонстрация и проверка", "",
+             "Интерфейс версии 6.1.3 показан в [руководстве со снимками](VISUAL_GUIDE_RU.md) и [каталоге функций 6.1.3](FEATURE_CATALOG_RU.md). Ниже сохранены рецепты для указанной версии.", "",
              f"Recipes: ArchVerity {data['source_product_version']}; сверка текущих registrations с commit `{data['source_inventory_commit']}`.",
              f"{len(data['features'])} исторические функциональные группы сохраняют stable IDs; {len(entry_points)} текущих registered entry points связаны с конкретными входами.",
              "Старые source_capability формулировки сохранены для сверки legacy inventory; актуальные действия и ограничения описаны ниже.",

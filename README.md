@@ -13,7 +13,8 @@ The picture guide covers 6.1.3 and includes examples captured
 with 6.1.0. You can try the static contract scenarios without starting a
 broker or a database.
 
-**[Try one known contract break](#start-with-a-compiling-contract-mismatch)** ·
+**[Start with the built-in IDEA demo](#start-with-the-built-in-idea-demo)** ·
+[Reproduce the POST/PUT mismatch](#start-with-a-compiling-contract-mismatch) ·
 [Install / 14-day trial](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker)
 
 **[ArchVerity in pictures · Наглядный гид на русском](docs/VISUAL_GUIDE_RU.md)** — see a real break, open both files, then check the repair. For a particular action, open the [feature and command index for 6.1.3](docs/FEATURE_CATALOG_RU.md). The native screens are labelled with their capture version.
@@ -30,6 +31,20 @@ broker or a database.
 The original labs used [5.8.2, modern](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206577)
 and [5.8.2-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206580).
 The legacy package has no ArchVerity MCP tools or modern IDE-assisted commit check.
+
+## Start with the built-in IDEA demo
+
+In ArchVerity’s tool window, open **Check → More Actions → Open Demo Project**.
+This creates a separate example without cloning this repository or running
+Python. You still need Git, JDK 21 and an active Trial or Pro. Import the
+generated Gradle project and finish indexing; the first import can download
+dependencies. In **Check → My Changes**, leave **Compare with** on **Last
+commit**, then click **Check Changes**. Open **Details** and both source links:
+the payment service requires a `priority` field the order caller does not send.
+
+[Illustrated built-in walkthrough and repair](https://archverity.hashnode.dev/why-spring-contracts-break-between-repositories-while-everything-still-compiles#try-one-change-in-pictures).
+For a different, independently reproducible mismatch with exact source files,
+use the separate repository fixture below.
 
 ## Start with a compiling contract mismatch
 
