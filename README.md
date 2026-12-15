@@ -1,7 +1,8 @@
 # ArchVerity Demo
 
-**Your service compiles. Does the service calling it still work?**
+**Catch Spring contract drift before merge.**
 
+The provider can switch from POST to PUT while its caller still sends POST.
 ArchVerity compares supported Spring contracts with a Git base in IntelliJ IDEA.
 Use local analysis to inspect the affected consumer and both source locations,
 or let your coding agent ask ArchVerity for that evidence through IntelliJ IDEA’s
@@ -32,6 +33,9 @@ broker or a database.
 The original labs used [5.8.2, modern](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206577)
 and [5.8.2-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206580).
 The legacy package has no ArchVerity MCP tools or modern IDE-assisted commit check.
+
+[Coverage and limits for Stable 7.3.2](docs/DEMO_COVERAGE.md) ·
+[Phased verification plan](docs/DEMO_PLAN.md)
 
 ## Start with the built-in IDEA demo
 

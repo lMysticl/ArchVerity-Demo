@@ -57,8 +57,15 @@ def check(plugin_source=None, require_source=False, write_catalog=False):
                 raise ValueError(f"Missing/unsafe input for {feature['id']}: {relative}")
         if any(not feature[key].strip() for key in ("action", "expected", "requires")):
             raise ValueError(f"Missing acceptance observation: {feature['id']}")
-    source = plugin_source if plugin_source else ROOT / "source-unavailable"
-    registration = verify(source, require_source)
+    from check_stable_coverage import check as check_stable_coverage
+    stable_version = json.loads((ROOT / "suite-support/stable_coverage.json").read_text(encoding="utf-8"))["version"]
+    current_source = (plugin_source is not None and re.search(
+        rf"(?m)^pluginVersion\s*=\s*{re.escape(stable_version)}\s*$",
+        (plugin_source / "gradle.properties").read_text(encoding="utf-8")
+    ) is not None)
+    old_source = None if current_source else plugin_source
+    registration = verify(old_source if old_source else ROOT / "source-unavailable",
+                          require_source and not current_source)
     for name, replacements in SCENARIOS.items():
         changed = {}
         for relative, before, after in replacements:
@@ -96,10 +103,11 @@ def check(plugin_source=None, require_source=False, write_catalog=False):
     elif not target.is_file() or target.read_text(encoding="utf-8") != expected:
         raise ValueError("Feature catalog drifted; use --write-catalog after reviewing features.json")
     from check_playbooks import check as check_playbooks
-    playbooks = check_playbooks(plugin_source, require_source)
+    playbooks = check_playbooks(old_source, require_source and not current_source)
     from check_docs import check as check_docs, check_current_product
     documentation = check_docs()
     current_product = check_current_product()
+    stable_coverage = check_stable_coverage(plugin_source if current_source else None)
     from check_boot_upgrade import check as check_boot_upgrade
     upgrade = check_boot_upgrade()
     from check_boot_kafka import check_shipped_lab
@@ -119,9 +127,9 @@ def check(plugin_source=None, require_source=False, write_catalog=False):
     for relative in ("README.md", "producer/src/main/resources/application-blue.yml", "consumer/src/main/resources/application-green.yml", "producer/src/main/java/demo/producer/Publisher.java", "consumer/src/main/java/demo/consumer/Listener.java"):
         if not (LAB / relative).is_file():
             raise ValueError(f"Missing Kafka fixture: {relative}")
-    return {"status": "INPUT_CONTRACT_PASS", "features": len(features), "entry_points": sum(registration["entries"].values()),
+    return {"status": "INPUT_CONTRACT_PASS", "features": len(features), "entry_points": sum(registration["entries"].values()), "entry_points_scope": "historical recipes",
             "registered": registration, "isolated_mutations": len(SCENARIOS), "python_sources": python_files, "full_playbooks": playbooks,
-            "documentation": documentation, "current_product": current_product,
+            "documentation": documentation, "current_product": current_product, "stable_coverage": stable_coverage,
             "kafka_profile_cases": len(CASES), "boot_upgrade": upgrade, "boot_kafka": boot_kafka,
             "boundary": "Prepared inputs and source matching; live IDEA/device/licensing observations remain separate"}
 
