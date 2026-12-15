@@ -14,6 +14,7 @@ with 6.1.0. You can try the static contract scenarios without starting a
 broker or a database.
 
 **[Start with the built-in IDEA demo](#start-with-the-built-in-idea-demo)** ·
+[Try a separate-repository PR review](projects/spring-pr-evidence/README.md) ·
 [Reproduce the POST/PUT mismatch](#start-with-a-compiling-contract-mismatch) ·
 [Install / 14-day trial](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker)
 
@@ -22,10 +23,10 @@ broker or a database.
 **[Start the guided tour →](docs/PRODUCT_TOUR_EN.md)** ·
 **[Пошаговый маршрут на русском →](docs/PRODUCT_TOUR_RU.md)**
 
-**Latest stable: 7.3.0.** Download
-[7.3.0 for modern IntelliJ IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1233969)
+**Latest stable: 7.3.2.** Download
+[7.3.2 for modern IntelliJ IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1236751)
 (builds `253.33813.55–263.*`) or
-[7.3.0-2024.3 for IntelliJ IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1233970)
+[7.3.2-2024.3 for IntelliJ IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1236752)
 (builds `243.21565.193–243.*`).
 [What changed in 6.1.3 (historical; Russian)](docs/VISUAL_GUIDE_RU.md#whats-new).
 The original labs used [5.8.2, modern](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206577)
@@ -44,7 +45,7 @@ the payment service requires a `priority` field the order caller does not send.
 
 [Illustrated built-in walkthrough and repair](https://archverity.hashnode.dev/why-spring-contracts-break-between-repositories-while-everything-still-compiles#try-one-change-in-pictures).
 For a different, independently reproducible mismatch with exact source files,
-use the separate repository fixture below.
+use the single-checkout fixture below, or try the [two independent Git repository recipe](projects/spring-pr-evidence/README.md).
 
 ## Start with a compiling contract mismatch
 

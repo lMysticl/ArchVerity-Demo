@@ -61,6 +61,13 @@ class CurrentProductGuideTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"introduction"):
             check_current_product(self.root)
 
+    def test_stale_current_stable_link_does_not_pass(self):
+        file = self.root / "README.md"
+        text = file.read_text(encoding="utf-8")
+        file.write_text(text.replace("/1236751)", "/1233969)"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "stable version"):
+            check_current_product(self.root)
+
     def test_omitted_registered_tool_is_detected(self):
         file=self.root/"docs/MCP_TOUR_RU.md"
         lines=file.read_text(encoding="utf-8").splitlines(keepends=True)

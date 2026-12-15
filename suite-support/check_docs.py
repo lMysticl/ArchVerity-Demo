@@ -15,7 +15,8 @@ NAVIGATION = ("README.md", "docs/README.md", "docs/ALL_FUNCTIONS_RU.md",
               "projects/workspace/QA_MATRIX_RU.md", "projects/boot-upgrade/README.md",
               "docs/PRODUCT_TOUR_RU.md", "docs/PRODUCT_TOUR_EN.md",
               "projects/kafka-boot-lab/README.md")
-CURRENT_PRODUCT_VERSION = "5.8.2"
+STABLE_PRODUCT_VERSION = "7.3.2"
+HISTORICAL_TOUR_VERSION = "5.8.2"
 PRIMARY_TABS = {"Changes", "Map", "Problems", "Agents", "Tools"}
 
 
@@ -23,8 +24,10 @@ def check_current_product(root=ROOT):
     """Reject a reachable guide that still describes the previous product/API."""
     root = Path(root)
     readme = (root / "README.md").read_text(encoding="utf-8")
-    if CURRENT_PRODUCT_VERSION not in readme[:700]:
-        raise ValueError("README introduction must identify current ArchVerity 5.8.2")
+    if HISTORICAL_TOUR_VERSION not in readme[:700]:
+        raise ValueError("README introduction must label the historical 5.8.2 lab scope")
+    if f"**Latest stable: {STABLE_PRODUCT_VERSION}.**" not in readme or not all(f"/{item})" in readme for item in ("1236751", "1236752")):
+        raise ValueError("README stable version and both Marketplace update IDs must match 7.3.2")
     paragraphs = re.split(r"\n\s*\n", readme)
     tab_claims = [p for p in paragraphs if "primary tabs" in p.lower()]
     if not any(PRIMARY_TABS.issubset(set(re.findall(r"\b[A-Za-z]+\b", p)))
@@ -33,8 +36,8 @@ def check_current_product(root=ROOT):
         raise ValueError("Current primary tabs must name Changes, Map, Problems, Agents and Tools")
     for name in ("PRODUCT_TOUR_EN.md", "PRODUCT_TOUR_RU.md", "MCP_TOUR_RU.md"):
         text = (root / "docs" / name).read_text(encoding="utf-8")
-        if CURRENT_PRODUCT_VERSION not in text[:700]:
-            raise ValueError(f"Current product tour is stale: {name}")
+        if HISTORICAL_TOUR_VERSION not in text[:700]:
+            raise ValueError(f"Historical tour lost its capture version: {name}")
     mcp = (root / "docs/MCP_TOUR_RU.md").read_text(encoding="utf-8")
     rows = re.findall(r"(?m)^\|\s*`(archverity_[a-z_]+)`\s*\|([^\n]+)", mcp)
     tools = [name for name, _ in rows]
@@ -46,7 +49,7 @@ def check_current_product(root=ROOT):
         raise ValueError("Simulation recipe must use the released edits_json argument")
     if not all(token in mcp for token in ("20", "old", "new", "path")):
         raise ValueError("Simulation guide must retain the ordered bounded replacement contract")
-    return {"status": "CURRENT_PRODUCT_GUIDES_PASS", "version": CURRENT_PRODUCT_VERSION,
+    return {"status": "CURRENT_PRODUCT_GUIDES_PASS", "version": STABLE_PRODUCT_VERSION, "historical_tour": HISTORICAL_TOUR_VERSION,
             "primary_tabs": sorted(PRIMARY_TABS), "mcp_tools": len(tools)}
 
 
