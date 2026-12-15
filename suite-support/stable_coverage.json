@@ -1,0 +1,104 @@
+{
+  "version": "7.3.2",
+  "plugin_main": "51102722789c4af2512309ec80c435a4e8aad99a",
+  "stable_source": "cb81f488a5ddac6afe97d426916d979e0b89859d",
+  "entries": {
+    "surfaces:CODE_REVIEW": {
+      "title": "Review the changed Spring caller",
+      "step": "Open Check > Code Review after indexing both fixture repos; compare both candidates against baseline. Confirm the caller line; preserve UNKNOWN when the peer is absent.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Fixture generated; licensed screen not run."
+    },
+    "surfaces:REVIEW_BRANCH": {
+      "title": "Review a Branch",
+      "step": "Select breaking and compatible, and target baseline. Compare immutable revisions and confirm the working tree is unmodified.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Branch switching tested; licensed review not run."
+    },
+    "actions:ArchVerity.ExplainProductionError": {
+      "title": "Explain a Production Error",
+      "step": "Use a synthetic POST /payments method mismatch, then an unbound trace. Verify the first points to the caller and the second is unresolved. Do not paste real logs.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Recipe only; synthetic trace and licensed observation pending."
+    },
+    "actions:ArchVerity.PrepareForReview": {
+      "title": "Prepare for Review",
+      "step": "Open a scoped breaking revision, request a review summary, and verify the comparison reference and suggested findings. Missing scope must not look clean.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Recipe only; no licensed action run."
+    },
+    "actions:ArchVerity.ReviewBranch": {
+      "title": "Review a Branch action",
+      "step": "Select target baseline and source breaking, then compatible; verify errors and unresolved paths rather than only the headline.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Fixture branch preparation tested; licensed action not run."
+    },
+    "mcp:archverity_ask": {
+      "title": "IDE agent question",
+      "step": "Ask which caller still sends POST and compare cited source with line 6. Ask about a deliberately out-of-scope consumer; require an unresolved answer.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Modern MCP recipe only; live call not run."
+    },
+    "mcp:archverity_boot_upgrade_check": {
+      "title": "IDE agent Boot upgrade inspection",
+      "step": "Use the Boot upgrade lab's historical reader and current provider; compare inferred version, unknown mapper control and evidence boundaries.",
+      "fixtures": [
+        "projects/boot-upgrade/README.md"
+      ],
+      "proof": "Existing lab and wire harness; modern MCP call not run."
+    },
+    "mcp:archverity_pr_description": {
+      "title": "IDE agent PR description",
+      "step": "Use both source candidates. Require base/head and exact reported findings; copy only a draft, never send it automatically.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Modern MCP recipe only; live call not run."
+    },
+    "mcp:archverity_review_pr": {
+      "title": "Read-only IDE agent branch review",
+      "step": "Review breaking then compatible from baseline, and a missing ref. Check source paths; do not switch or write the reviewed checkout.",
+      "fixtures": [
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Git ref examples tested; modern MCP call not run."
+    },
+    "exports:EVIDENCE": {
+      "title": "Evidence statement export",
+      "step": "Export scoped evidence after a licensed scan. Verify exact source identities, redact environment values, and keep missing capture evidence unresolved.",
+      "fixtures": [
+        "projects/runtime-evidence/README.md",
+        "projects/spring-pr-evidence/README.md"
+      ],
+      "proof": "Runtime producer and synthetic wrapper checks exist; current IDE export not run."
+    },
+    "settings:archverity.settings": {
+      "title": "ArchVerity settings",
+      "step": "Open registered settings, record a reversible value in a disposable profile and restart. Verify the setting and restore the original.",
+      "fixtures": [
+        "docs/ENVIRONMENT_CHECKS_RU.md"
+      ],
+      "proof": "Recipe only; settings persistence not run."
+    },
+    "editorExtensions:localInspection:ArchVerityFindingsKotlin:kotlin": {
+      "title": "Kotlin finding inspection",
+      "step": "Use the workspace Kotlin source, edit under an indexed disposable checkout and compare supported finding with the compatible control.",
+      "fixtures": [
+        "projects/workspace/README.md"
+      ],
+      "proof": "Kotlin inputs exist; exact inspection marker not verified in 7.3.2."
+    }
+  }
+}

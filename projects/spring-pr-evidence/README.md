@@ -5,6 +5,10 @@
 and open the breaking finding. Prepare the two-repository example below if your
 review needs a pinned consumer revision. A cold IDE import can take longer.
 
+**Evidence legend:** the table and acceptance matrix are expected controls;
+record a separate version-bound receipt before claiming an observed result.
+See the [five-control matrix and proof checklist](../../docs/DEMO_PLAN.md#spring-acceptance-matrix-to-execute).
+
 ## 1. Prepare the source revisions
 
 From the Demo root (Git and Python 3.10+):
