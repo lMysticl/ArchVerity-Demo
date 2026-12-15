@@ -1,7 +1,7 @@
 # ArchVerity Demo: coverage and verification plan
 
 **Target: 7.3.2 Stable.** [Source crosswalk](DEMO_COVERAGE.md) lists 127 registered
-entry points and 62 legacy capability labels still present in source. 115 of
+entry points across eight audited registration groups and 62 legacy capability labels still present in source. 115 of
 the registrations have historical lab recipes; 12 now have scoped stable
 supplemental recipes. This is inventory coverage. It is not a count of working
 IDE features, successful tests, Marketplace coverage or production outcomes.

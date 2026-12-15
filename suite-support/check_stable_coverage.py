@@ -66,8 +66,8 @@ def markdown(stable, rows, features):
         return ", ".join(f"[{safe(Path(p).name)}](../{p})" for p in paths)
     lines = ["# Stable 7.3.2 coverage crosswalk", "",
              f"Source main: `{stable['plugin_main']}`. Stable release source: `{stable['stable_source']}`.",
-             "This is an input and registration inventory, not 127 successful product runs. See [acceptance plan](DEMO_PLAN.md).",
-             "", "## 127 registered entry points", "",
+             "This covers eight audited registration groups, not every IntelliJ extension or 127 successful product runs. See [acceptance plan](DEMO_PLAN.md).",
+             "", "## 127 entry points in eight audited registration groups", "",
              "| Registry entry | Case | Fixture/guide | Current proof | Gap or control |",
              "| --- | --- | --- | --- | --- |"]
     for id, (case, inputs, proof, gap) in sorted(rows.items()):

@@ -1,9 +1,9 @@
 # Stable 7.3.2 coverage crosswalk
 
 Source main: `51102722789c4af2512309ec80c435a4e8aad99a`. Stable release source: `cb81f488a5ddac6afe97d426916d979e0b89859d`.
-This is an input and registration inventory, not 127 successful product runs. See [acceptance plan](DEMO_PLAN.md).
+This covers eight audited registration groups, not every IntelliJ extension or 127 successful product runs. See [acceptance plan](DEMO_PLAN.md).
 
-## 127 registered entry points
+## 127 entry points in eight audited registration groups
 
 | Registry entry | Case | Fixture/guide | Current proof | Gap or control |
 | --- | --- | --- | --- | --- |
