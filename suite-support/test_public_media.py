@@ -1,9 +1,12 @@
 import copy
 import hashlib
 import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
-from check_public_tree import ROOT, MEDIA_PATHS, check_historical_still, check_media
+from check_public_tree import ROOT, MEDIA_PATHS, check_historical_still, check_media, checked_index_paths
 
 
 class PublicMediaBoundaryTest(unittest.TestCase):
@@ -61,6 +64,22 @@ class HistoricalStillsBoundaryTest(unittest.TestCase):
         self.manifest["files"][alternate] = self.manifest["files"][self.path]
         with self.assertRaisesRegex(ValueError, "Invalid historical still"):
             check_historical_still(alternate, self.data, self.manifest)
+
+
+class PublicIndexModesTest(unittest.TestCase):
+    def test_git_modes_reject_symlink_even_with_windows_symlink_checkout_disabled(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def git(*args, input=None):
+                return subprocess.check_output(["git", *args], cwd=root, input=input).strip()
+            git("init", "-q")
+            git("config", "core.symlinks", "false")
+            blob = git("hash-object", "-w", "--stdin", input=b"some-other-still.png").decode()
+            git("update-index", "--add", "--cacheinfo", f"120000,{blob},approved.png")
+            git("checkout-index", "-a")
+            self.assertFalse((root / "approved.png").is_symlink())
+            with self.assertRaisesRegex(ValueError, "Non-regular or unmerged"):
+                checked_index_paths(root)
 
 
 if __name__ == "__main__":

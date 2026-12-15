@@ -81,6 +81,13 @@ class SpringRepositoryFixture(unittest.TestCase):
             provider, consumer = root / "payments", root / "orders"
             self.assertNotEqual(git(provider, "rev-parse", "--show-toplevel"),
                                 git(consumer, "rev-parse", "--show-toplevel"))
+            self.assertEqual(ids["provider_base"], git(provider, "rev-parse", "baseline"))
+            self.assertEqual(ids["provider_breaking"], git(provider, "rev-parse", "breaking"))
+            self.assertEqual(ids["provider_compatible"], git(provider, "rev-parse", "compatible"))
+            git(provider, "switch", "breaking")
+            self.assertEqual(ids["provider_breaking"], git(provider, "rev-parse", "HEAD"))
+            git(provider, "switch", "compatible")
+            self.assertEqual(ids["provider_compatible"], git(provider, "rev-parse", "HEAD"))
             endpoint = "src/main/java/demo/PaymentController.java"
             old = git(provider, "show", f"{ids['provider_base']}:{endpoint}")
             broken = git(provider, "show", f"{ids['provider_breaking']}:{endpoint}")

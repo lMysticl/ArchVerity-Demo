@@ -64,6 +64,8 @@ def make(root):
     public String update(@RequestBody Payment request) { return request.reference(); }
     public record Payment"""), encoding="utf-8")
     compatible = commit(provider, "Preserve compatibility with POST while adding PUT")
+    for label, revision in (("baseline", base), ("breaking", incompatible), ("compatible", compatible)):
+        git(provider, "branch", label, revision)
     return dict(provider_base=base, provider_breaking=incompatible, provider_compatible=compatible,
                 orders_peer=peer)
 

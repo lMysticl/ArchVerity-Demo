@@ -40,10 +40,29 @@ def check_historical_still(relative, data, manifest):
         raise ValueError(f"Unreviewed historical still bytes: {relative}")
 
 
+def checked_index_paths(root):
+    staged = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=root)
+    paths = {}
+    for entry in staged.decode("utf-8").split("\0"):
+        if not entry:
+            continue
+        metadata, relative = entry.split("\t", 1)
+        mode, _, stage = metadata.split()
+        if stage != "0" or mode not in {"100644", "100755"} or relative in paths:
+            raise ValueError(f"Non-regular or unmerged Git index entry: {relative}")
+        parts = Path(relative).parts
+        for count in range(1, len(parts) + 1):
+            item = root.joinpath(*parts[:count])
+            if item.is_symlink() or getattr(item, "is_junction", lambda: False)():
+                raise ValueError(f"Linked working tree path: {relative}")
+        paths[relative] = mode
+    return paths
+
+
 def check():
+    modes = checked_index_paths(ROOT)
     subprocess.run(["git", "diff", "--quiet", "--exit-code"], cwd=ROOT, check=True)
-    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-    paths = [relative for relative in paths if relative]
+    paths = list(modes)
     if not paths:
         raise ValueError("Stage the scoped demo tree before inspecting public delivery")
     forbidden = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16})")
@@ -80,6 +99,8 @@ def check():
             binaries.append(relative)
             continue
         if path.suffix in {".png", ".jpg", ".jpeg"}:
+            if modes[relative] != "100644":
+                raise ValueError(f"Unexpected historical still mode: {relative}")
             check_historical_still(relative, data, historical)
             binaries.append(relative)
             continue

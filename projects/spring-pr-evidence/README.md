@@ -23,6 +23,18 @@ database, login or plugin is needed for this preparation.
 | `provider_compatible` | Accepts POST and PUT | Still sends POST |
 | `orders_peer` | Not applicable | `src/main/java/demo/OrdersClient.java:6` |
 
+The provider is generated at the compatible candidate. To select the broken
+candidate, and then the control, use these commands from the Demo root (check
+the first result in IDEA before switching to the second):
+
+```text
+git -C ../archverity-spring-review/payments switch breaking
+git -C ../archverity-spring-review/payments switch compatible
+```
+
+Compare either branch to the `baseline` branch or the printed `provider_base`
+SHA. No change is needed in the orders checkout.
+
 ## 2. Inspect the contract, not the prose
 
 Use a licensed, compatible IDEA and ArchVerity. Open and index both Maven
