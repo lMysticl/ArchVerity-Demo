@@ -39,40 +39,40 @@
       "bytes": 180656
     },
     "docs/media/7.4.0/figures/agent-edits.png": {
-      "sha256": "b0e08e495717a517d5e17a20f18a7c061334084f3c76d76fa78007e7431ecaea",
-      "bytes": 125921
+      "sha256": "e0af36b2a49137bed1558098696b21b96a3bdc6e81ef4c1cfb945703c69ea4e1",
+      "bytes": 126017
     },
     "docs/media/7.4.0/figures/drop-column.png": {
-      "sha256": "ccb350005f0042a74faad3f794baeee9a2b2d32b69536c1f5b660cb5290c33dc",
-      "bytes": 158567
+      "sha256": "9530f291a1c21ea02e6165ccf3bfad9c0afc527ebf3a7a89a371610e576a793b",
+      "bytes": 331044
     },
     "docs/media/7.4.0/figures/first-check-break.png": {
-      "sha256": "35dccdf5f23413b0fdfaad7342562d9dbbd2b236644ab5739d3a7fd6eab40803",
-      "bytes": 124767
+      "sha256": "7a0387fec92da48e35f34a52a66b4359800a88d1b3c38745111d868b2799c889",
+      "bytes": 263295
     },
     "docs/media/7.4.0/figures/first-check-fixed.png": {
-      "sha256": "b9b2febd967b4d93eb3019d541220b810f26c313dd382396a678ee1d8d2bc26d",
-      "bytes": 120696
+      "sha256": "21633c84bbf2b47d368462953cc35194c7c624ccb047ddf7e84929c1cf3361a3",
+      "bytes": 142291
     },
     "docs/media/7.4.0/figures/http-method-mismatch.png": {
-      "sha256": "41bfcc2b240b2ff07e75f1bc214296df4c3ace643b3306ed694ebd1d261dd470",
-      "bytes": 182215
+      "sha256": "05e0e9383f040a7b18efd733af9c9e209ef0e1af37f070c3941dbefe36d43819",
+      "bytes": 256358
     },
     "docs/media/7.4.0/figures/kafka-history.png": {
-      "sha256": "45453a62222ee14a43fae3127cc07634c9acc50f9739a7f93d34c02727aedc0f",
-      "bytes": 187807
+      "sha256": "aa7697a57e4c4f53ea3e6a1e1c4bf4849bff4691ce49debb8dfe4f3a3d98b1ae",
+      "bytes": 300211
     },
     "docs/media/7.4.0/figures/no-deploy-order.png": {
-      "sha256": "cbedc91a43de370e30dd3b8727a44e1a2606b59f8a72e5bb290c6c15e7f4fa1b",
-      "bytes": 160047
+      "sha256": "6c7b00183ab8d64e39889f0e6d983e753a1caf4583beb38855402d53f1c773d7",
+      "bytes": 269994
     },
     "docs/media/7.4.0/figures/review-views.png": {
-      "sha256": "7df87eb076cf9df8b011bd4697560d1056fb6cc4b9e85d7779439b1fa550c299",
-      "bytes": 156245
+      "sha256": "9f5d7270d6d78b54d5ecb88d2d99b30e8fd4ba75d394da5957155a5ee06d44ba",
+      "bytes": 157549
     },
     "docs/media/7.4.0/figures/rollout-matrix.png": {
-      "sha256": "e2da0ae057699a9660c5cee93f492f76ff6c23c00d4d73a165fc6e2d1d2c3e8c",
-      "bytes": 161004
+      "sha256": "e1e0f6175793814961048a5a6cbe432919fc31b4aae08e7a27a92eb424c83894",
+      "bytes": 161044
     },
     "docs/media/7.4.0/mcp-verdict.png": {
       "sha256": "261fae6c939db161a493241af3d652bc6eda644f792e63804973a04d40a19d8a",
