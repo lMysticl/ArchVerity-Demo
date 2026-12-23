@@ -14,7 +14,7 @@ order-service, payment-service, notification-service, analytics-service.
 python -B -X utf8 suite-support/prepare_project.py --project workspace --output $env:TEMP\archverity-workspace-demo
 ```
 
-Откройте output как Gradle project, дождитесь import/index, выполните **Map → Analyze Project**
+Откройте output как Gradle project, дождитесь import/index, выполните **Problems → Scan Project**
 на clean HEAD. Получите complete HEAD snapshot, затем применяйте одну мутацию
 из терминала этой копии. Для каждого другого сценария нужна новая copy/baseline.
 

@@ -26,6 +26,19 @@ class StableCoverageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Coverage counts changed"):
                 target.tables()
 
+    def test_an_observation_needs_an_entry_and_a_run_record_of_its_version(self):
+        real_read = target.read
+        for change, message in ((lambda v: v["observed"].update({"mcp:archverity_unknown": "seen"}), "without a registered entry"),
+                                (lambda v: v.update(version="7.5.0"), "run record of the same version")):
+            def altered(path, change=change):
+                value = real_read(path)
+                if path.name == "stable_coverage.json":
+                    change(value)
+                return value
+            with self.subTest(message=message), patch.object(target, "read", side_effect=altered):
+                with self.assertRaisesRegex(ValueError, message):
+                    target.tables()
+
     def test_missing_fixture_fails(self):
         real_read = target.read
         def broken(path):
@@ -43,7 +56,7 @@ class StableSourceGuardTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        (self.root / "gradle.properties").write_text("pluginVersion=7.3.2\n", encoding="utf-8")
+        (self.root / "gradle.properties").write_text("pluginVersion=7.4.0\n", encoding="utf-8")
 
     @staticmethod
     def reply(stdout):

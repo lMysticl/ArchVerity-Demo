@@ -1,7 +1,12 @@
 # Follow an ordinary Spring Boot Kafka payload
 
-Use this lab with **ArchVerity 5.8.2** (or its separate **5.8.2-2024.3** package
-for IDEA 2024.3). It is a two-module Java source-analysis sample, compiled
+**Observed with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2, Boot 4.0:** `remove-required`
+answers **Breaks a contract used by consumer**, "Removed tenant from Event". `add-optional`
+reports no proven breaking change and any deploy order. `historical-reader` answers
+**Breaks 2 contracts used by 2 services**: old records have no `tenant`. The other case and
+Boot 3.5 were last recorded with 5.8.2. [Run record](../../docs/evidence/release-7.4.0-20261223/README.md)
+
+This is a two-module Java source-analysis sample, compiled
 against real **Spring Boot 3.5.7** or **4.0.0** libraries. No broker, Docker,
 database, credentials or running application is needed. The inaccessible
 `127.0.0.1:1` address is a fixture; it is not a broker observation.
@@ -82,12 +87,12 @@ address nor that declaration proves a deployed cluster or successful delivery.
 For `remove-required`, **compilation still passes**: only the producer's
 `tenant` record component has been removed. The consumer still requires it.
 
-1. In **Map**, choose **Analyze Project**. In **Problems**, find the Kafka
+1. After the first scan, open **Problems** and find the Kafka
    required-field mismatch (`AFG-KAFKA-005` in technical details). Inspect both
    DTO source locations and the serializer/deserializer configuration. The
    supported chain should make this a proven mismatch rather than merely
    guessing from equal topic names.
-2. In **Changes**, compare with the prepared **HEAD**. **Summary** should report
+2. In **Check → My Changes**, compare with **Last commit**. The answer should report
    the seeded change as **Breaking**; **Details** should identify the affected
    consumer. Keep the same base and scope when rechecking.
 3. From this prepared copy, restore the one edited fixture file:
@@ -96,7 +101,7 @@ For `remove-required`, **compilation still passes**: only the producer's
    git restore -- producer/src/main/java/demo/boot/producer/Event.java
    ```
 
-   Compile again, then choose **Check Again** and repeat **Map → Analyze
+   Compile again, then choose **Check Again** and repeat **Problems → Re-Scan
    Project**. That required-field mismatch should disappear; the unchanged
    comparison is not a certification of the application.
 4. Remove only the producer's `tenant` component again, compile and recheck.

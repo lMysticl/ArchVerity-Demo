@@ -13,6 +13,8 @@ MEDIA_PATHS = {f"docs/media/{story}.{extension}"
                for story in ("first-result-3.0.4", "kafka-profiles-3.0.4", "archverity-5.0-route-break")
                for extension in ("mp4", "png")}
 HISTORICAL_STILLS_MANIFEST_SHA256 = "fe88ec77e0f81c850c21af527bdfd0449b049961a2dec47bde1f213680d85adc"
+CURRENT_MEDIA = "docs/media/7.4.0/"
+CURRENT_SIGNATURES = {".png": (0, b"\x89PNG\r\n\x1a\n"), ".gif": (0, b"GIF89a"), ".mp4": (4, b"ftyp")}  # offset, bytes
 EXCLUDED = {"node_modules", "build", "work", ".idea", ".gradle", "__pycache__", "SOURCE", "plugin-backend", "plugin-frontend"}
 
 
@@ -38,6 +40,18 @@ def check_historical_still(relative, data, manifest):
         raise ValueError(f"Invalid historical still: {relative}")
     if len(data) != expected["bytes"] or hashlib.sha256(data).hexdigest() != expected["sha256"]:
         raise ValueError(f"Unreviewed historical still bytes: {relative}")
+
+
+def check_current_media(relative, data, manifest):
+    """Admit the reviewed frames and recording of the current version, byte for byte."""
+    expected = manifest.get("files", {}).get(relative)
+    if expected is None or not relative.startswith(CURRENT_MEDIA):
+        raise ValueError(f"Unreviewed current media path: {relative}")
+    offset, signature = CURRENT_SIGNATURES.get(Path(relative).suffix, (0, None))
+    if signature is None or not data.startswith(signature, offset) or len(data) > 2_000_000:
+        raise ValueError(f"Invalid current media: {relative}")
+    if len(data) != expected["bytes"] or hashlib.sha256(data).hexdigest() != expected["sha256"]:
+        raise ValueError(f"Unreviewed current media bytes: {relative}")
 
 
 def checked_index_paths(root):
@@ -78,6 +92,9 @@ def check():
         raise ValueError("Public recording/poster inventory does not match the reviewed media")
     if set(truststores["files"]) != TRUSTSTORE_PATHS or truststores["certificate_sha256"] != hashlib.sha256((ROOT / "projects/workspace/qa-cert.der").read_bytes()).hexdigest():
         raise ValueError("Public-only truststore inventory does not match the reviewed certificate")
+    current = json.loads((ROOT / "suite-support/current_media.json").read_text(encoding="utf-8"))
+    if not set(current["files"]).issubset(paths) or not (ROOT / current["runRecord"]).is_file():
+        raise ValueError("Current media inventory has missing tracked files or no run record")
     total, binaries = 0, []
     for relative in paths:
         path = Path(relative)
@@ -94,6 +111,10 @@ def check():
         total += len(data)
         if len(data) > 2_000_000:
             raise ValueError(f"Unexpected large staged artifact: {relative}")
+        if relative.startswith(CURRENT_MEDIA):
+            check_current_media(relative, data, current)
+            binaries.append(relative)
+            continue
         if path.suffix == ".mp4" or relative in MEDIA_PATHS:
             check_media(relative, data, media)
             binaries.append(relative)
@@ -113,7 +134,7 @@ def check():
         if forbidden.search(text) or any(("-----BEGIN " + kind + "-----") in text for kind in ("PRIVATE KEY", "RSA PRIVATE KEY", "EC PRIVATE KEY", "OPENSSH PRIVATE KEY", "ENCRYPTED PRIVATE KEY")):
             raise ValueError(f"Credential/private-key marker in staged file: {relative}")
     return {"status": "PUBLIC_TREE_PASS", "files": len(paths), "bytes": total,
-            "reviewed_binary_inputs": binaries, "boundary": "Exact tracked demo tree; seven public-only truststores and three inspected native IDEA recordings/posters plus pinned already-published historical stills"}
+            "reviewed_binary_inputs": binaries, "boundary": "Exact tracked demo tree; seven public-only truststores and three inspected native IDEA recordings/posters, the reviewed media of the current version and pinned already-published historical stills"}
 
 
 if __name__ == "__main__":

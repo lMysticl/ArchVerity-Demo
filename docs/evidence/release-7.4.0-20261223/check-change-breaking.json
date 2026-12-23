@@ -1,0 +1,153 @@
+{
+  "projectName": "Contract impact demo",
+  "generatedAtEpochMs": 1798049807088,
+  "baseIdentity": "HEAD@b14ff15e398d",
+  "headIdentity": "WORKTREE@b14ff15e398d",
+  "requestedBase": "HEAD",
+  "decision": "BREAKING",
+  "canProceed": false,
+  "complete": true,
+  "answer": "Do not merge yet: 1 consumer impact would break (order-service). Apply the fixes, then check again.",
+  "totalBreaking": 1,
+  "totalUnproven": 0,
+  "breaking": [
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.payment.CreatePaymentRequest",
+      "surface": "DTO",
+      "change": "MODIFIED",
+      "problem": "HTTP request contract drift",
+      "reason": "The reader needs 'priority'. The sender's schema has no matching field.",
+      "consumerService": "order-service",
+      "consumerLocation": {
+        "path": "orders-app/src/main/java/demo/order/OrdersClient.java",
+        "line": 10,
+        "column": 20,
+        "symbol": "demo.order.OrdersClient#create"
+      },
+      "changedLocation": {
+        "path": "payments-app/src/main/java/demo/payment/PaymentController.java",
+        "line": 17,
+        "column": 8,
+        "symbol": "demo.payment.CreatePaymentRequest"
+      },
+      "fix": "Make `priority` optional with a default, or update order-service to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "priority"
+      ],
+      "fixIsConditional": false,
+      "documented": false,
+      "consumerFix": "In order-service, start sending ` priority ` from ` demo.order.OrdersClient#create ` at ` orders-app/src/main/java/demo/order/OrdersClient.java:10 ` before payment-service requires it.",
+      "trace": {
+        "files": [
+          {
+            "path": "payments-app/src/main/java/demo/payment/PaymentController.java",
+            "line": 17,
+            "sha256": "fc46993e8afc065cfde111cef46be6883303e3f0d8f9897787fe687d8c026f8b"
+          },
+          {
+            "path": "orders-app/src/main/java/demo/order/OrdersClient.java",
+            "line": 10,
+            "sha256": "80fcc1a06cbfc9515c7eeca764c2b118039a48649b2edbb32fd5144b6d754aad"
+          },
+          {
+            "path": "orders-app/src/main/java/demo/order/OrdersClient.java",
+            "line": 13,
+            "sha256": "80fcc1a06cbfc9515c7eeca764c2b118039a48649b2edbb32fd5144b6d754aad"
+          }
+        ],
+        "link": "contract Changed contract",
+        "assumptions": [],
+        "versions": [
+          "payment-service: Spring Framework 6.2.19",
+          "order-service: Spring Framework 6.2.19"
+        ],
+        "rules": [
+          "AFG-DTO-001"
+        ],
+        "analyzer": "ArchVerity 7.4.0"
+      }
+    }
+  ],
+  "unproven": [],
+  "changedContracts": [
+    "MODIFIED DTO demo.payment.CreatePaymentRequest"
+  ],
+  "nextSteps": [
+    "Make `priority` optional with a default, or update order-service to send it first.",
+    "Call archverity_check_change again after changing the code."
+  ],
+  "truncated": false,
+  "groups": [
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.payment.CreatePaymentRequest",
+      "items": 1,
+      "consumerServices": [
+        "order-service"
+      ],
+      "consumerServicesTruncated": false,
+      "fix": "Make `priority` optional with a default, or update order-service to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "priority"
+      ],
+      "fixIsConditional": false
+    }
+  ],
+  "projectRoot": "<project>",
+  "rollout": {
+    "decision": "ORDER",
+    "answer": "Deploy in this order: 1. order-service → 2. payment-service.",
+    "waves": [
+      [
+        "order-service"
+      ],
+      [
+        "payment-service"
+      ]
+    ],
+    "steps": [
+      {
+        "first": "order-service",
+        "then": "payment-service",
+        "basis": "BREAKS",
+        "firstNeedsChange": true,
+        "firstMust": [
+          "start sending `priority`"
+        ]
+      }
+    ],
+    "expandFirst": [],
+    "cycles": [],
+    "rolloutWindows": [],
+    "proven": false,
+    "truncated": false,
+    "repositories": [
+      {
+        "root": ".",
+        "baseRevision": "HEAD",
+        "baseCommit": "b14ff15e398d97597678a3e49ae3f6d0d0106828",
+        "headCommit": "b14ff15e398d97597678a3e49ae3f6d0d0106828",
+        "services": [
+          "order-service",
+          "payment-service"
+        ]
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "root": ".",
+      "baseRevision": "HEAD",
+      "baseCommit": "b14ff15e398d97597678a3e49ae3f6d0d0106828",
+      "headCommit": "b14ff15e398d97597678a3e49ae3f6d0d0106828",
+      "services": [
+        "order-service",
+        "payment-service"
+      ]
+    }
+  ],
+  "worthALook": []
+}

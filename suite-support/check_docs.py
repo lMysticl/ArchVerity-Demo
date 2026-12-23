@@ -24,16 +24,19 @@ def check_current_product(root=ROOT):
     """Reject a reachable guide that still describes the previous product/API."""
     root = Path(root)
     readme = (root / "README.md").read_text(encoding="utf-8")
-    if HISTORICAL_TOUR_VERSION not in readme[:700]:
-        raise ValueError("README introduction must label the historical 5.8.2 lab scope")
     if f"**Latest stable: {STABLE_PRODUCT_VERSION}.**" not in readme or not all(f"/{item})" in readme for item in ("1241116", "1241117")):
         raise ValueError(f"README stable version and both Marketplace update IDs must match {STABLE_PRODUCT_VERSION}")
-    paragraphs = re.split(r"\n\s*\n", readme)
+    if "(docs/HISTORY.md)" not in readme or f"docs/evidence/release-{STABLE_PRODUCT_VERSION}-" not in readme:
+        raise ValueError("README must link the run record of the stable version and the page with older recordings")
+    if HISTORICAL_TOUR_VERSION in readme:
+        raise ValueError("README describes the current version; older versions belong to docs/HISTORY.md")
+    history = (root / "docs/HISTORY.md").read_text(encoding="utf-8")
+    if HISTORICAL_TOUR_VERSION not in history or STABLE_PRODUCT_VERSION not in history[:200]:
+        raise ValueError("History page must separate the current version from the 5.8.2 labs")
+    paragraphs = re.split(r"\n\s*\n", history)
     tab_claims = [p for p in paragraphs if "primary tabs" in p.lower()]
-    if not any(PRIMARY_TABS.issubset(set(re.findall(r"\b[A-Za-z]+\b", p)))
-               and not re.search(r"\b(?:Overview|Review|Architecture|Findings)\b", p)
-               for p in tab_claims):
-        raise ValueError("Current primary tabs must name Changes, Map, Problems, Agents and Tools")
+    if not any(PRIMARY_TABS.issubset(set(re.findall(r"\b[A-Za-z]+\b", p))) for p in tab_claims):
+        raise ValueError("The 5.8.2 primary tabs must name Changes, Map, Problems, Agents and Tools")
     for name in ("PRODUCT_TOUR_EN.md", "PRODUCT_TOUR_RU.md", "MCP_TOUR_RU.md"):
         text = (root / "docs" / name).read_text(encoding="utf-8")
         if HISTORICAL_TOUR_VERSION not in text[:700]:

@@ -45,14 +45,43 @@ public class OrdersClient {
 }
 """
 
+# The caller names the provider only by address, so the provider has to own that port in its configuration.
+PROVIDER_CONFIG = "spring.application.name=payment-service\nserver.port=18080\n"
+CONSUMER_CONFIG = "spring.application.name=order-service\n"
+# Not a repository: it lets IntelliJ IDEA open both checkouts as one Maven project.
+WORKSPACE = """<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>example</groupId><artifactId>spring-review</artifactId><version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <modules><module>orders</module><module>payments</module></modules>
+</project>
+"""
+
+# Declares who owns localhost:18080. Without it the link is inferred and the answer is "Needs review".
+ARCHFLOW = """schemaVersion: 1
+project:
+  id: spring-review
+  displayName: Two-repository review
+services:
+  order-service:
+    modules: [orders]
+  payment-service:
+    modules: [payments]
+    aliases: ["localhost:18080"]
+"""
+
 def make(root):
     root.mkdir(parents=True, exist_ok=False)
+    (root / "pom.xml").write_text(WORKSPACE, encoding="utf-8")
+    (root / ".archflow.yml").write_text(ARCHFLOW, encoding="utf-8")
     provider, consumer = root / "payments", root / "orders"
-    for repo in (provider, consumer):
+    for repo, config in ((provider, PROVIDER_CONFIG), (consumer, CONSUMER_CONFIG)):
         repo.mkdir()
         git(repo, "init", "-q")
         (repo / "pom.xml").write_text(POM.format(name=repo.name), encoding="utf-8")
         (repo / "src/main/java/demo").mkdir(parents=True)
+        (repo / "src/main/resources").mkdir(parents=True)
+        (repo / "src/main/resources/application.properties").write_text(config, encoding="utf-8")
     controller = provider / "src/main/java/demo/PaymentController.java"
     controller.write_text(PROVIDER.replace("METHOD", "Post"), encoding="utf-8")
     base = commit(provider, "POST endpoint")

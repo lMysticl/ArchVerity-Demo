@@ -1,7 +1,7 @@
 {
-  "version": "7.3.2",
-  "plugin_main": "51102722789c4af2512309ec80c435a4e8aad99a",
-  "stable_source": "cb81f488a5ddac6afe97d426916d979e0b89859d",
+  "version": "7.4.0",
+  "plugin_main": "6ec5dc22389b0a898ee6c24300df6b638268f243",
+  "stable_source": "6ec5dc22389b0a898ee6c24300df6b638268f243",
   "entries": {
     "surfaces:CODE_REVIEW": {
       "title": "Review the changed Spring caller",
@@ -98,7 +98,16 @@
       "fixtures": [
         "projects/workspace/README.md"
       ],
-      "proof": "Kotlin inputs exist; exact inspection marker not verified in 7.3.2."
+      "proof": "Kotlin inputs exist; exact inspection marker not verified."
     }
+  },
+  "run_record": "docs/evidence/release-7.4.0-20261223/README.md",
+  "observed": {
+    "surfaces:REVIEW_BRANCH": "Built-in demo, `feature/payment-priority` into `main`: Not safe to merge: 1 break.",
+    "actions:ArchVerity.ReviewBranch": "Same view; opened from Check, not from the Tools menu.",
+    "mcp:archverity_review_pr": "Two repositories: BREAKING, 1 place; compatible branch: REVIEW REQUIRED, 0 places.",
+    "mcp:archverity_pr_description": "Built-in demo: BREAKING, deploy order and owner to ask.",
+    "mcp:archverity_check_change": "Built-in demo: BREAKING; Kafka add-optional: no proven breaking change; rollout-cycle: no deploy order is safe.",
+    "mcp:archverity_simulate_change": "Built-in demo, nullable `Long`: no proven breaking change."
   }
 }

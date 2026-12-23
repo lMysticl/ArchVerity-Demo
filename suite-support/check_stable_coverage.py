@@ -23,13 +23,19 @@ def tables(root=ROOT, plugin_source=None):
     for entry in historical:
         id = entry["id"]
         require(id not in rows, f"Duplicate historical entry: {id}")
-        rows[id] = (entry["feature_id"], entry["inputs"], "Historical input/recipe", "7.3.2 observation not asserted")
+        rows[id] = (entry["feature_id"], entry["inputs"], "Historical input/recipe", f"{stable['version']} observation not asserted")
     for id, entry in stable["entries"].items():
         require(id not in rows, f"Stable supplement duplicates {id}")
         require(entry["title"] and entry["step"] and entry["proof"], f"Incomplete recipe: {id}")
         rows[id] = (entry["title"], entry["fixtures"], entry["proof"], entry["step"])
     require(len(rows) == 127 and len(historical) == 115 and len(stable["entries"]) == 12,
             "Coverage counts changed; review stable scope before updating.")
+    for id, seen in stable["observed"].items():
+        require(id in rows and seen.strip(), f"Observation without a registered entry: {id}")
+        case, inputs, _, gap = rows[id]
+        rows[id] = (case, inputs, f"Observed in {stable['version']}: {seen}", gap if id in stable["entries"] else "See the run record")
+    require((root / stable["run_record"]).is_file() and stable["version"] in stable["run_record"],
+            "Observations need the run record of the same version")
     for id, (_, inputs, _, _) in rows.items():
         require(bool(inputs), f"No fixture or guide: {id}")
         for item in inputs:
@@ -64,8 +70,8 @@ def markdown(stable, rows, features):
         return str(value).replace("|", "\\|").replace("\n", " ")
     def links(paths):
         return ", ".join(f"[{safe(Path(p).name)}](../{p})" for p in paths)
-    lines = ["# Stable 7.3.2 coverage crosswalk", "",
-             f"Source main: `{stable['plugin_main']}`. Stable release source: `{stable['stable_source']}`.",
+    lines = [f"# Stable {stable['version']} coverage crosswalk", "",
+             f"Registrations compared with the release source `{stable['stable_source']}`. Observations: [run record](../{stable['run_record']}).",
              "This covers eight audited registration groups, not every IntelliJ extension or 127 successful product runs. See [acceptance plan](DEMO_PLAN.md).",
              "", "## 127 entry points in eight audited registration groups", "",
              "| Registry entry | Case | Fixture/guide | Current proof | Gap or control |",

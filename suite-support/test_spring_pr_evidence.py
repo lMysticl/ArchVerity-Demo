@@ -1,3 +1,4 @@
+import re
 import sys
 import tempfile
 import unittest
@@ -100,6 +101,20 @@ class SpringRepositoryFixture(unittest.TestCase):
             self.assertEqual(ids['orders_peer'], git(consumer, "rev-parse", "HEAD"))
             with self.assertRaises(FileExistsError):
                 make(root)
+
+    def test_the_provider_owns_the_address_the_consumer_calls(self):
+        # Without server.port and the alias ArchVerity 7.4.0 found 2 services and 0 links in this lab.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "example"
+            make(root)
+            client = (root / "orders/src/main/java/demo/OrdersClient.java").read_text(encoding="utf-8")
+            port = re.search(r'RestClient\.create\("http://localhost:(\d+)"\)', client)[1]
+            for branch in ("baseline", "breaking", "compatible"):
+                config = git(root / "payments", "show", f"{branch}:src/main/resources/application.properties")
+                self.assertIn(f"server.port={port}", config.splitlines())
+            self.assertIn(f'aliases: ["localhost:{port}"]', (root / ".archflow.yml").read_text(encoding="utf-8"))
+            for module in ("orders", "payments"):
+                self.assertIn(f"<module>{module}</module>", (root / "pom.xml").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

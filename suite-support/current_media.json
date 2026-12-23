@@ -1,0 +1,86 @@
+{
+  "classification": "PRODUCT_ASSET",
+  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, eight 1280x800 frames and nine 1440 px figures for articles and guides, built from native captures; no audio, account or license data",
+  "recordedAt": "2026-12-23",
+  "pluginVersion": "7.4.0",
+  "ideaVersion": "2026.3.2",
+  "runRecord": "docs/evidence/release-7.4.0-20261223/README.md",
+  "files": {
+    "docs/media/7.4.0/boot4-wire-format.png": {
+      "sha256": "b2dc8d4fe7bae582a0d7f57d70609a69149c1a77fcb80e63315d9741eaceb5e6",
+      "bytes": 189209
+    },
+    "docs/media/7.4.0/breaking-change.gif": {
+      "sha256": "ef9b4508f5c01024c60c81a18bb3dd966efb6a713797cf2c8717d4ea0e084062",
+      "bytes": 1087817
+    },
+    "docs/media/7.4.0/breaking-change.mp4": {
+      "sha256": "0ddaa3678a682258b387aac3d539b6afcff18c544e6f9a5fb4d801070081e91a",
+      "bytes": 447888
+    },
+    "docs/media/7.4.0/breaking-change.png": {
+      "sha256": "00285e73139802b530d2c66cb67815ac581631e17ebe41fa3871f419932537a3",
+      "bytes": 147660
+    },
+    "docs/media/7.4.0/compatible-fix.png": {
+      "sha256": "b81633d4bf3310def5a64f412720b4f6a23ecadd8fb4ea8192dfc4f1e65cc8e2",
+      "bytes": 153761
+    },
+    "docs/media/7.4.0/consumer-field-line.png": {
+      "sha256": "4ab71c4740e75dcfc9f77f67760c28c04b076489f0f4a59c41dffbc881311c96",
+      "bytes": 163851
+    },
+    "docs/media/7.4.0/deploy-order.png": {
+      "sha256": "a32570a3e8851f335bfb2f242a057ec7800940f80dc00b17161888cad3fd5d4c",
+      "bytes": 135338
+    },
+    "docs/media/7.4.0/drop-column.png": {
+      "sha256": "ce559f04fc6c7a5be4089b84346e54ecb7efec7ca3f8bb218d84cfd45b144b28",
+      "bytes": 180656
+    },
+    "docs/media/7.4.0/figures/agent-edits.png": {
+      "sha256": "e0af36b2a49137bed1558098696b21b96a3bdc6e81ef4c1cfb945703c69ea4e1",
+      "bytes": 126017
+    },
+    "docs/media/7.4.0/figures/drop-column.png": {
+      "sha256": "9530f291a1c21ea02e6165ccf3bfad9c0afc527ebf3a7a89a371610e576a793b",
+      "bytes": 331044
+    },
+    "docs/media/7.4.0/figures/first-check-break.png": {
+      "sha256": "7a0387fec92da48e35f34a52a66b4359800a88d1b3c38745111d868b2799c889",
+      "bytes": 263295
+    },
+    "docs/media/7.4.0/figures/first-check-fixed.png": {
+      "sha256": "21633c84bbf2b47d368462953cc35194c7c624ccb047ddf7e84929c1cf3361a3",
+      "bytes": 142291
+    },
+    "docs/media/7.4.0/figures/http-method-mismatch.png": {
+      "sha256": "05e0e9383f040a7b18efd733af9c9e209ef0e1af37f070c3941dbefe36d43819",
+      "bytes": 256358
+    },
+    "docs/media/7.4.0/figures/kafka-history.png": {
+      "sha256": "aa7697a57e4c4f53ea3e6a1e1c4bf4849bff4691ce49debb8dfe4f3a3d98b1ae",
+      "bytes": 300211
+    },
+    "docs/media/7.4.0/figures/no-deploy-order.png": {
+      "sha256": "6c7b00183ab8d64e39889f0e6d983e753a1caf4583beb38855402d53f1c773d7",
+      "bytes": 269994
+    },
+    "docs/media/7.4.0/figures/review-views.png": {
+      "sha256": "9f5d7270d6d78b54d5ecb88d2d99b30e8fd4ba75d394da5957155a5ee06d44ba",
+      "bytes": 157549
+    },
+    "docs/media/7.4.0/figures/rollout-matrix.png": {
+      "sha256": "e1e0f6175793814961048a5a6cbe432919fc31b4aae08e7a27a92eb424c83894",
+      "bytes": 161044
+    },
+    "docs/media/7.4.0/mcp-verdict.png": {
+      "sha256": "261fae6c939db161a493241af3d652bc6eda644f792e63804973a04d40a19d8a",
+      "bytes": 113377
+    },
+    "docs/media/7.4.0/resolved-from-source.png": {
+      "sha256": "29c621dbaad064bcdcc26dff12c8c486c05a5a5b68e165825dc36738a66ece89",
+      "bytes": 108776
+    }
+  }
+}
