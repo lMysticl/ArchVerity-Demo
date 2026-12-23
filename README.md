@@ -2,13 +2,13 @@
 
 **Reproducible breaking changes in Spring contracts, caught in IntelliJ IDEA before the merge.**
 
-Each project here compiles and still breaks another service: a required field the
+Each project here compiles and still breaks another service: a request field the
 caller never sends, a Kafka payload the listener cannot read, a `DROP COLUMN`
 while the previous version is running, a Spring Boot 4 upgrade that changes the JSON.
 [ArchVerity](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker)
 diffs the contract against a Git base and names the consumer, the field, the file and the line.
 
-![A required field is added to a request DTO, ArchVerity reports the break for order-service, the suggested fix is applied and the check passes](docs/media/7.4.0/breaking-change.gif)
+![A long priority field is added to a request DTO, ArchVerity reports the break for order-service, the suggested fix is applied and the check passes](docs/media/7.4.0/breaking-change.gif)
 
 <sub>ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2, 17 seconds, waiting time cut. [Uncut video, 24 s](docs/media/7.4.0/breaking-change.mp4).</sub>
 
@@ -18,7 +18,8 @@ diffs the contract against a Git base and names the consumer, the field, the fil
 **Check → ⋯ → Open Demo Project**. It generates the project from the recording:
 two Gradle modules and a Git baseline. Import it and wait for indexing.
 **Check → My Changes** then answers **Breaks a contract used by order-service**.
-Choose **Preview Fix → Apply Fix**, and the answer becomes **No breaking changes found**.
+Choose **Preview Fix → Apply Fix**: `long` becomes a nullable `Long`, a missing value
+is `null` instead of a silent `0`, and the answer becomes **No breaking changes found**.
 
 **From this repository.** The command creates a separate project with its own Git history:
 
@@ -40,7 +41,7 @@ Nothing connects to a server, broker or database.
 
 | Contract | Change | Why it breaks | Answer of 7.4.0 |
 | --- | --- | --- | --- |
-| [HTTP request DTO](#run-the-first-check) | `long priority` added to a `@RequestBody` record | `OrdersClient.java:10` never sends it | Breaking, `AFG-DTO-001` |
+| [HTTP request DTO](#run-the-first-check) | `long priority` added to a `@RequestBody` record | `OrdersClient.java:10` never sends it. Jackson 2 silently reads `0`, Jackson 3.0 rejects the request | Breaking, `AFG-DTO-001` |
 | [HTTP method](projects/first-result/README.md) | Provider maps `PUT`, OpenFeign sends `POST` | 405 Method Not Allowed | Breaking, `AFG-HTTP-001` |
 | [HTTP in two repositories](projects/spring-pr-evidence/README.md) | Provider drops `POST` on a branch | The `RestClient` in the other repository still sends it | Not safe to merge: 1 break |
 | [Both sides moved](projects/hard-cases/README.md) | Client and controller change to `/v2` together | During a rolling deployment one of them is still old | No deploy order is safe |

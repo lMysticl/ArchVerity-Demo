@@ -28,6 +28,19 @@ Not run: `kafka-profile-lab`, `api-lab`, `runtime-evidence`, `mobile-lab`, the
 Kafka cases on Boot 3.5 and the `customizer-control` case. `workspace` was imported and mapped (5 services, 25 links); its 19
 mutations were not repeated.
 
+## What the libraries do
+
+The answers above come from source. The same payloads were read with the real
+libraries on JDK 21, without ArchVerity:
+
+| Payload | Jackson 2.19.2 | Jackson 3.0.2 |
+| --- | --- | --- |
+| `CreatePaymentRequest` with `long priority`, key absent | Accepted, `priority` is `0`. The same with the mapper of Spring 6.2.19 | `MismatchedInputException`: cannot map `null` into type `long` |
+| `Event` with `@JsonProperty(value = "tenant", required = true)`, key absent | `MismatchedInputException`: missing required creator property `tenant` | The same |
+
+So the built-in demo is a silent data error on Jackson 2 and a rejected request on
+Jackson 3.0. ArchVerity reports the first one as Breaking too.
+
 ## Raw responses
 
 Collected from IntelliJ IDEA's MCP Server, which listed 23 `archverity_*` tools.
@@ -43,6 +56,6 @@ The local project path is replaced with `<project>`; nothing else is changed.
 ## Media
 
 The files in [docs/media/7.4.0](../../media/7.4.0) come from this run. Interface
-fragments are screen captures. Headlines, the coverage table, the deploy-order
+fragments are screen captures, some of them cropped. Headlines, the coverage table, the deploy-order
 diagram and the formatted code next to them were added in layout. The recording
 shows real time in the MP4; the GIF leaves out waiting.
