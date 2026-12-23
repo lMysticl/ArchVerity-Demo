@@ -1,0 +1,16 @@
+archflow:
+  amqp:
+    cluster: shop
+spring:
+  application:
+    name: order-service
+  rabbitmq:
+    host: localhost
+    virtual-host: /shop
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 1000
+            read-timeout: 2000

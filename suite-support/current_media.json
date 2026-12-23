@@ -1,6 +1,6 @@
 {
   "classification": "PRODUCT_ASSET",
-  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, eight 1280x800 frames and nine 1440 px figures for articles and guides, built from native captures; no audio, account or license data",
+  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, eight 1280x800 frames and ten 1440 px figures for articles and guides, built from native captures; no audio, account or license data",
   "recordedAt": "2026-12-23",
   "pluginVersion": "7.4.0",
   "ideaVersion": "2026.3.2",
@@ -41,6 +41,10 @@
     "docs/media/7.4.0/figures/agent-edits.png": {
       "sha256": "e0af36b2a49137bed1558098696b21b96a3bdc6e81ef4c1cfb945703c69ea4e1",
       "bytes": 126017
+    },
+    "docs/media/7.4.0/figures/contract-lab.png": {
+      "sha256": "43f4efd0ffe2a6c902b860c4affdcb83cb9f4d425f7d4146a6400f5540eee50d",
+      "bytes": 219914
     },
     "docs/media/7.4.0/figures/drop-column.png": {
       "sha256": "9530f291a1c21ea02e6165ccf3bfad9c0afc527ebf3a7a89a371610e576a793b",

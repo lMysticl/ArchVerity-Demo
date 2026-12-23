@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "breaks/http-route",
+    "group": "HTTP",
+    "title": "`GET /payments/{paymentId}` moves to `/payments/by-id/{paymentId}`",
+    "why": "`RestClient` in billing-service and the storefront still call the old path: 404",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service",
+        "storefront"
+      ],
+      "rules": [
+        "AFG-HTTP-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}\")\n    public PaymentView find",
+        "replace": "    @GetMapping(\"/by-id/{paymentId}\")\n    public PaymentView find"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-method",
+    "group": "HTTP",
+    "title": "`@PostMapping(\"/{paymentId}/refund\")` becomes `@PutMapping`",
+    "why": "`RestTemplate.postForObject` in billing-service gets 405",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-HTTP-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @PostMapping(\"/{paymentId}/refund\")",
+        "replace": "    @PutMapping(\"/{paymentId}/refund\")"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "import org.springframework.web.bind.annotation.PostMapping;\n",
+        "replace": "import org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.PutMapping;\n"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-required-param",
+    "group": "HTTP",
+    "title": "`GET /customers/{customerId}/payments` gets a required `@RequestParam String currency`",
+    "why": "`WebClient` in billing-service does not send it: 400",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-HTTP-006"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/CustomerPaymentsController.java",
+        "find": "            @RequestParam(\"limit\") int limit) {",
+        "replace": "            @RequestParam(\"limit\") int limit,\n            @RequestParam(\"currency\") String currency) {"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-request-field",
+    "group": "HTTP",
+    "title": "`CreatePayment` gets `@NotNull String channel`",
+    "why": "The OpenFeign caller never sends it and `@Valid` answers 400",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "order-service"
+      ],
+      "rules": [
+        "AFG-DTO-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/CreatePayment.java",
+        "find": "        @NotNull @Size(max = 64) String customerId) {",
+        "replace": "        @NotNull @Size(max = 64) String customerId,\n        @NotNull String channel) {"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-response-field",
+    "group": "HTTP",
+    "title": "`currency` leaves `PaymentView`",
+    "why": "billing-service requires `currency` in `PaymentDetails`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "        @NotNull String currency,\n",
+        "replace": ""
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "new PaymentView(id, amount, currency, status)",
+        "replace": "new PaymentView(id, amount, status)"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-json-name",
+    "group": "HTTP",
+    "title": "`@JsonProperty(\"payment_id\")` on `PaymentView.id`",
+    "why": "Java still compiles against `id()`, the JSON does not carry `id` any more",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "storefront"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "        @NotNull String id,",
+        "replace": "        @JsonProperty(\"payment_id\") @NotNull String id,"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "import jakarta",
+        "replace": "import com.fasterxml.jackson.annotation.JsonProperty;\nimport jakarta"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-field-type",
+    "group": "HTTP",
+    "title": "`PaymentView.amount` becomes a `String` such as `\"10.00 EUR\"`",
+    "why": "The storefront reads a `number`, billing-service a `BigDecimal`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service",
+        "storefront"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "@NotNull BigDecimal amount",
+        "replace": "@NotNull String amount"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "import java.math.BigDecimal;\n",
+        "replace": ""
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "new PaymentView(id, amount, currency, status)",
+        "replace": "new PaymentView(id, amount + \" \" + currency, currency, status)"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-enum-value",
+    "group": "HTTP",
+    "title": "`PaymentStatus` gets `REFUNDED`",
+    "why": "`PaymentResult.Status` in order-service has no such constant: Jackson throws `InvalidFormatException`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "order-service"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentStatus.java",
+        "find": "    DECLINED\n",
+        "replace": "    DECLINED,\n    REFUNDED\n"
+      }
+    ]
+  },
+  {
+    "id": "breaks/http-empty-body",
+    "group": "HTTP",
+    "title": "`refund` returns `ResponseEntity<Void>`",
+    "why": "billing-service reads `Refund` from an empty body and gets `null`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-HTTP-009"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    public RefundView refund(",
+        "replace": "    public ResponseEntity<Void> refund("
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "        return payments.refund(paymentId, request);",
+        "replace": "        payments.refund(paymentId, request);\n        return ResponseEntity.noContent().build();"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "import org.springframework.web.bind.annotation.GetMapping;",
+        "replace": "import org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.GetMapping;"
+      }
+    ]
+  },
+  {
+    "id": "breaks/client-wrong-path",
+    "group": "HTTP",
+    "title": "The caller changes: OpenFeign path `/payment` instead of `/payments`",
+    "why": "No controller maps the new path: 404",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "payment-service"
+      ],
+      "rules": [
+        "AFG-HTTP-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "order-service/src/main/java/shop/orders/PaymentsClient.java",
+        "find": "path = \"/payments\"",
+        "replace": "path = \"/payment\""
+      }
+    ]
+  },
+  {
+    "id": "passes/http-optional-field",
+    "group": "HTTP",
+    "title": "`CreatePayment` gets a nullable `String note`",
+    "why": "An old caller omits it, the value is `null`",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/CreatePayment.java",
+        "find": "        @NotNull @Size(max = 64) String customerId) {",
+        "replace": "        @NotNull @Size(max = 64) String customerId,\n        String note) {"
+      }
+    ]
+  },
+  {
+    "id": "passes/http-response-field-added",
+    "group": "HTTP",
+    "title": "`PaymentView` gets `Instant createdAt`",
+    "why": "The readers declare `@JsonIgnoreProperties(ignoreUnknown = true)`",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "        @NotNull PaymentStatus status) {",
+        "replace": "        @NotNull PaymentStatus status,\n        Instant createdAt) {"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "import java.math.BigDecimal;",
+        "replace": "import java.math.BigDecimal;\nimport java.time.Instant;"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "new PaymentView(id, amount, currency, status)",
+        "replace": "new PaymentView(id, amount, currency, status, null)"
+      }
+    ]
+  },
+  {
+    "id": "passes/http-route-expand",
+    "group": "HTTP",
+    "title": "`find` answers on the old and on the new path",
+    "why": "The expand step: callers can move one by one",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}\")\n    public PaymentView find",
+        "replace": "    @GetMapping({\"/{paymentId}\", \"/by-id/{paymentId}\"})\n    public PaymentView find"
+      }
+    ]
+  },
+  {
+    "id": "passes/http-new-endpoint",
+    "group": "HTTP",
+    "title": "A new `GET /payments/{paymentId}/history`",
+    "why": "Nobody calls it yet",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}/receipt\")",
+        "replace": "    @GetMapping(\"/{paymentId}/history\")\n    public PaymentHistory history(@PathVariable(\"paymentId\") String paymentId) {\n        return new PaymentHistory(paymentId, 1);\n    }\n\n    @GetMapping(\"/{paymentId}/receipt\")"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentHistory.java",
+        "create": "package shop.payments;\n\npublic record PaymentHistory(String paymentId, int changes) {\n}\n"
+      }
+    ]
+  },
+  {
+    "id": "passes/java-rename",
+    "group": "HTTP",
+    "title": "`PaymentView.amount` is renamed to `total` with `@JsonProperty(\"amount\")`",
+    "why": "The JSON stays the same",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "@NotNull BigDecimal amount",
+        "replace": "@JsonProperty(\"amount\") @NotNull BigDecimal total"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "import jakarta",
+        "replace": "import com.fasterxml.jackson.annotation.JsonProperty;\nimport jakarta"
+      }
+    ]
+  },
+  {
+    "id": "review/discovery-name",
+    "group": "HTTP",
+    "title": "`GET /payments/{paymentId}/receipt` moves to `/payments/receipts/{paymentId}`",
+    "why": "The caller is found through service discovery, so the target address is not proven",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "notification-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}/receipt\")",
+        "replace": "    @GetMapping(\"/receipts/{paymentId}\")"
+      }
+    ]
+  },
+  {
+    "id": "review/validation-narrowed",
+    "group": "HTTP",
+    "title": "`@Size(max = 64)` on `customerId` becomes `@Size(max = 36)`",
+    "why": "Values the previous version accepted can now be rejected; whether callers send them is not in the code",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "order-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/CreatePayment.java",
+        "find": "@Size(max = 64)",
+        "replace": "@Size(max = 36)"
+      }
+    ]
+  },
+  {
+    "id": "review/collection-element",
+    "group": "HTTP",
+    "title": "`PaymentSummary.amount` becomes `total`, an element of `List<PaymentSummary>`",
+    "why": "The link to the caller is proven, which element properties it reads is not",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "billing-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentSummary.java",
+        "find": "@NotNull BigDecimal amount",
+        "replace": "@NotNull BigDecimal total"
+      }
+    ]
+  },
+  {
+    "id": "review/config-naming-strategy",
+    "group": "Configuration",
+    "title": "One line of YAML: `spring.jackson.property-naming-strategy: SNAKE_CASE`",
+    "why": "Every multi-word JSON name of the service changes, no Java file does",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "billing-service",
+        "notification-service",
+        "order-service",
+        "storefront"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/application.yml",
+        "find": "    name: payment-service\n",
+        "replace": "    name: payment-service\n  jackson:\n    property-naming-strategy: SNAKE_CASE\n"
+      }
+    ]
+  },
+  {
+    "id": "breaks/config-context-path",
+    "group": "Configuration",
+    "title": "One line of YAML: `server.servlet.context-path: /api`",
+    "why": "Every route moves under `/api`. The consumer Pact proves the break, the other callers need review",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-HTTP-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/application.yml",
+        "find": "spring:\n  application:",
+        "replace": "server:\n  servlet:\n    context-path: /api\nspring:\n  application:"
+      }
+    ]
+  },
+  {
+    "id": "rollout/both-sides-moved",
+    "group": "Rollout",
+    "title": "`GET /payments/{paymentId}` moves to `/payments/by-id/{paymentId}` in the controller and in both callers",
+    "why": "The new versions match. During a rolling deployment one side is still old",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "NO_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}\")\n    public PaymentView find",
+        "replace": "    @GetMapping(\"/by-id/{paymentId}\")\n    public PaymentView find"
+      },
+      {
+        "file": "billing-service/src/main/java/shop/billing/PaymentLookup.java",
+        "find": "\"/payments/{paymentId}\"",
+        "replace": "\"/payments/by-id/{paymentId}\""
+      },
+      {
+        "file": "web/storefront/src/payments.ts",
+        "find": "`/payments/${paymentId}`",
+        "replace": "`/payments/by-id/${paymentId}`"
+      }
+    ]
+  },
+  {
+    "id": "breaks/kafka-topic",
+    "group": "Kafka",
+    "title": "The producer sends to `payments.completed.v2`",
+    "why": "Both listeners keep reading `payments.completed`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service",
+        "notification-service"
+      ],
+      "rules": [
+        "AFG-KAFKA-001",
+        "AFG-KAFKA-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEvents.java",
+        "find": "\"payments.completed\"",
+        "replace": "\"payments.completed.v2\""
+      }
+    ]
+  },
+  {
+    "id": "breaks/kafka-field-removed",
+    "group": "Kafka",
+    "title": "`orderId` leaves `PaymentCompleted`",
+    "why": "`orderId` is `required = true` in both listeners",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service",
+        "notification-service"
+      ],
+      "rules": [
+        "AFG-KAFKA-005"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentCompleted.java",
+        "find": "        @JsonProperty(value = \"orderId\", required = true) String orderId,\n",
+        "replace": ""
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "new PaymentCompleted(id, orderId, amount)",
+        "replace": "new PaymentCompleted(id, amount)"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEvents.java",
+        "find": "event.orderId(), event",
+        "replace": "event.paymentId(), event"
+      }
+    ]
+  },
+  {
+    "id": "breaks/kafka-listener-stricter",
+    "group": "Kafka",
+    "title": "The listener requires a new `invoiceId`",
+    "why": "Neither the current producer nor the records already in the topic carry it",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "payment-service"
+      ],
+      "rules": [
+        "AFG-KAFKA-005"
+      ]
+    },
+    "edits": [
+      {
+        "file": "billing-service/src/main/java/shop/billing/PaymentReceived.java",
+        "find": "        BigDecimal amount) {",
+        "replace": "        BigDecimal amount,\n        @JsonProperty(value = \"invoiceId\", required = true) String invoiceId) {"
+      }
+    ]
+  },
+  {
+    "id": "passes/kafka-optional-field",
+    "group": "Kafka",
+    "title": "`PaymentCompleted` gets a nullable `String channel`",
+    "why": "Listeners ignore or default it",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentCompleted.java",
+        "find": "        BigDecimal amount) {",
+        "replace": "        BigDecimal amount,\n        String channel) {"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "new PaymentCompleted(id, orderId, amount)",
+        "replace": "new PaymentCompleted(id, orderId, amount, null)"
+      }
+    ]
+  },
+  {
+    "id": "review/kafka-group",
+    "group": "Kafka",
+    "title": "`groupId = \"billing\"` becomes `\"billing-v2\"`",
+    "why": "The new group starts at `auto.offset.reset`: records are skipped or read again",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "payment-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "billing-service/src/main/java/shop/billing/InvoiceListener.java",
+        "find": "groupId = \"billing\"",
+        "replace": "groupId = \"billing-v2\""
+      }
+    ]
+  },
+  {
+    "id": "look/kafka-key",
+    "group": "Kafka",
+    "title": "The record key changes from `orderId` to `paymentId`",
+    "why": "Events of one order can land on different partitions and lose their order",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-KAFKA-020"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEvents.java",
+        "find": "event.orderId(), event",
+        "replace": "event.paymentId(), event"
+      }
+    ]
+  },
+  {
+    "id": "breaks/rabbit-field",
+    "group": "RabbitMQ",
+    "title": "`customerEmail` leaves `OrderPlaced`",
+    "why": "`OrderNotice.customerEmail` is `required = true`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "notification-service"
+      ],
+      "rules": [
+        "AFG-AMQP-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "order-service/src/main/java/shop/orders/OrderPlaced.java",
+        "find": "        @NotNull String customerEmail,\n",
+        "replace": ""
+      },
+      {
+        "file": "order-service/src/main/java/shop/orders/OrderService.java",
+        "find": "new OrderPlaced(payment.orderId(), customerEmail, payment.amount())",
+        "replace": "new OrderPlaced(payment.orderId(), payment.amount())"
+      }
+    ]
+  },
+  {
+    "id": "review/rabbit-routing-key",
+    "group": "RabbitMQ",
+    "title": "The routing key becomes `orders.placed`",
+    "why": "No declared binding matches it. A binding made on the broker is not visible in the code",
+    "expect": {
+      "decision": "UNKNOWN",
+      "consumers": [
+        "notification-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "order-service/src/main/java/shop/orders/OrderEvents.java",
+        "find": "\"order.placed\"",
+        "replace": "\"orders.placed\""
+      }
+    ]
+  },
+  {
+    "id": "breaks/grpc-field-type",
+    "group": "gRPC",
+    "title": "`ReserveRequest.quantity` changes from `int32` to `string`",
+    "why": "Another wire type under the same field number",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "inventory-service",
+        "order-service"
+      ],
+      "rules": [
+        "AFG-GRPC-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "proto/stock.proto",
+        "find": "message ReserveRequest {\n  string sku = 1;\n  int32 quantity = 2;",
+        "replace": "message ReserveRequest {\n  string sku = 1;\n  string quantity = 2;"
+      },
+      {
+        "file": "order-service/src/main/java/shop/orders/StockClient.java",
+        "find": "setQuantity(quantity)",
+        "replace": "setQuantity(Integer.toString(quantity))"
+      },
+      {
+        "file": "inventory-service/src/main/java/shop/inventory/StockEndpoint.java",
+        "find": "request.getQuantity() > 0",
+        "replace": "!request.getQuantity().isEmpty()"
+      }
+    ]
+  },
+  {
+    "id": "breaks/grpc-unimplemented",
+    "group": "gRPC",
+    "title": "`StockEndpoint` no longer overrides `reserve`",
+    "why": "The code compiles, the generated base class answers `UNIMPLEMENTED`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "order-service"
+      ],
+      "rules": [
+        "AFG-GRPC-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "inventory-service/src/main/java/shop/inventory/StockEndpoint.java",
+        "find": "    @Override\n    public void reserve(ReserveRequest request, StreamObserver<ReserveReply> observer) {\n        observer.onNext(ReserveReply.newBuilder().setReserved(request.getQuantity() > 0).build());\n        observer.onCompleted();\n    }\n\n",
+        "replace": ""
+      },
+      {
+        "file": "inventory-service/src/main/java/shop/inventory/StockEndpoint.java",
+        "find": "import shop.stock.ReserveReply;\nimport shop.stock.ReserveRequest;\n",
+        "replace": ""
+      }
+    ]
+  },
+  {
+    "id": "breaks/grpc-streaming",
+    "group": "gRPC",
+    "title": "`Reserve` returns `stream ReserveReply`",
+    "why": "The deployed unary stub accepts exactly one message and fails on the second",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "order-service"
+      ],
+      "rules": [
+        "AFG-GRPC-003"
+      ]
+    },
+    "edits": [
+      {
+        "file": "proto/stock.proto",
+        "find": "rpc Reserve (ReserveRequest) returns (ReserveReply);",
+        "replace": "rpc Reserve (ReserveRequest) returns (stream ReserveReply);"
+      },
+      {
+        "file": "order-service/src/main/java/shop/orders/StockClient.java",
+        "find": "ReserveReply reply = stock.reserve(ReserveRequest.newBuilder()\n                .setSku(sku).setQuantity(quantity).build());",
+        "replace": "ReserveReply reply = stock.reserve(ReserveRequest.newBuilder()\n                .setSku(sku).setQuantity(quantity).build()).next();"
+      }
+    ]
+  },
+  {
+    "id": "passes/grpc-new-field",
+    "group": "gRPC",
+    "title": "`ReserveRequest` gets `string warehouse = 3`",
+    "why": "Unknown and missing fields are part of proto3",
+    "expect": {
+      "decision": "REVIEW REQUIRED"
+    },
+    "edits": [
+      {
+        "file": "proto/stock.proto",
+        "find": "message ReserveRequest {\n  string sku = 1;\n  int32 quantity = 2;",
+        "replace": "message ReserveRequest {\n  string sku = 1;\n  int32 quantity = 2;\n  string warehouse = 3;"
+      }
+    ]
+  },
+  {
+    "id": "breaks/db-drop-column",
+    "group": "Database",
+    "title": "Flyway `DROP COLUMN currency`, the field leaves the entity too",
+    "why": "The version being replaced still selects and inserts `currency`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "payment-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/db/migration/V2__drop_currency.sql",
+        "create": "ALTER TABLE payments DROP COLUMN currency;\n"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "    @Column(name = \"currency\")\n    private String currency;\n\n",
+        "replace": ""
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "        this.currency = \"EUR\";\n",
+        "replace": ""
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "amount, currency, status",
+        "replace": "amount, \"EUR\", status"
+      }
+    ]
+  },
+  {
+    "id": "breaks/db-not-null",
+    "group": "Database",
+    "title": "Flyway adds `channel VARCHAR(16) NOT NULL` without a default",
+    "why": "`INSERT` of the running version does not name the column",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "payment-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/db/migration/V2__channel.sql",
+        "create": "ALTER TABLE payments ADD COLUMN channel VARCHAR(16) NOT NULL;\n"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "    @Enumerated(EnumType.STRING)",
+        "replace": "    @Column(name = \"channel\")\n    private String channel = \"WEB\";\n\n    @Enumerated(EnumType.STRING)"
+      }
+    ]
+  },
+  {
+    "id": "breaks/db-enum-order",
+    "group": "Database",
+    "title": "`BACKORDERED` is inserted before `RESERVED` in `StockState`",
+    "why": "`@Enumerated` stores positions: saved `1` now reads as `BACKORDERED`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "inventory-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "inventory-service/src/main/java/shop/inventory/StockState.java",
+        "find": "    AVAILABLE,\n",
+        "replace": "    AVAILABLE,\n    BACKORDERED,\n"
+      }
+    ]
+  },
+  {
+    "id": "breaks/db-liquibase-rename",
+    "group": "Database",
+    "title": "Liquibase renames `quantity` to `on_hand`",
+    "why": "The running inventory-service still reads `quantity`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "inventory-service"
+      ]
+    },
+    "edits": [
+      {
+        "file": "inventory-service/src/main/resources/db/changelog/002-on-hand.sql",
+        "create": "--liquibase formatted sql\n\n--changeset shop:2\nALTER TABLE stock_items RENAME COLUMN quantity TO on_hand;\n"
+      },
+      {
+        "file": "inventory-service/src/main/resources/db/changelog/db.changelog-master.yaml",
+        "find": "      file: db/changelog/001-stock-items.sql\n",
+        "replace": "      file: db/changelog/001-stock-items.sql\n  - include:\n      file: db/changelog/002-on-hand.sql\n"
+      },
+      {
+        "file": "inventory-service/src/main/java/shop/inventory/StockItem.java",
+        "find": "@Column(name = \"quantity\")",
+        "replace": "@Column(name = \"on_hand\")"
+      }
+    ]
+  },
+  {
+    "id": "passes/db-nullable-column",
+    "group": "Database",
+    "title": "Flyway adds a nullable `note` column",
+    "why": "The running version neither reads nor needs it",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "rollout": "ANY_ORDER"
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/db/migration/V2__note.sql",
+        "create": "ALTER TABLE payments ADD COLUMN note VARCHAR(200);\n"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEntity.java",
+        "find": "    @Enumerated(EnumType.STRING)",
+        "replace": "    @Column(name = \"note\")\n    private String note;\n\n    @Enumerated(EnumType.STRING)"
+      }
+    ]
+  },
+  {
+    "id": "look/db-index-lock",
+    "group": "Database",
+    "title": "`CREATE INDEX` without `CONCURRENTLY` on `payments`",
+    "why": "PostgreSQL blocks writes to the table until the index is built",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-DB-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/db/migration/V2__customer_index.sql",
+        "create": "CREATE INDEX idx_payments_customer ON payments (customer_id);\n"
+      }
+    ]
+  },
+  {
+    "id": "breaks/openapi-field",
+    "group": "Outside contracts",
+    "title": "`rate` is renamed to `percentage` in the OpenAPI file of an outside service",
+    "why": "`TaxClient.TaxRate` requires `rate`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "contracts/tax-api.yaml",
+        "find": "                required: [country, rate]",
+        "replace": "                required: [country, percentage]"
+      },
+      {
+        "file": "contracts/tax-api.yaml",
+        "find": "                  rate: { type: number }",
+        "replace": "                  percentage: { type: number }"
+      }
+    ]
+  },
+  {
+    "id": "breaks/pact-response",
+    "group": "Outside contracts",
+    "title": "`refundId` leaves `RefundView`",
+    "why": "The consumer Pact of billing-service expects it. `RefundGatewayTest` stays green: its stub still answers with `refundId`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "billing-service"
+      ],
+      "rules": [
+        "AFG-MOCK-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/RefundView.java",
+        "find": "String refundId, String paymentId",
+        "replace": "String paymentId"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentService.java",
+        "find": "new RefundView(UUID.randomUUID().toString(), paymentId)",
+        "replace": "new RefundView(paymentId)"
+      }
+    ]
+  },
+  {
+    "id": "breaks/typescript-field",
+    "group": "Outside contracts",
+    "title": "`PaymentView.status` becomes `state`",
+    "why": "`payments.ts` in the storefront reads `status`",
+    "expect": {
+      "decision": "BREAKING",
+      "consumers": [
+        "storefront"
+      ],
+      "rules": [
+        "AFG-DTO-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentView.java",
+        "find": "@NotNull PaymentStatus status",
+        "replace": "@NotNull PaymentStatus state"
+      }
+    ]
+  },
+  {
+    "id": "look/self-invocation",
+    "group": "Hidden defects",
+    "title": "`createAll` calls `create` of its own class",
+    "why": "The call bypasses the Spring proxy, `@Transactional` on `create` does not apply",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-TX-002"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentService.java",
+        "find": "    @Transactional(readOnly = true)\n    public PaymentView find",
+        "replace": "    public List<PaymentView> createAll(List<CreatePayment> requests) {\n        return requests.stream().map(request -> create(request)).toList();\n    }\n\n    @Transactional(readOnly = true)\n    public PaymentView find"
+      }
+    ]
+  },
+  {
+    "id": "look/event-in-transaction",
+    "group": "Hidden defects",
+    "title": "`PaymentEvents.completed` becomes `@Transactional`",
+    "why": "The send does not roll back with the database: an event about a payment that does not exist stays in the topic",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-TX-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEvents.java",
+        "find": "    public void completed(",
+        "replace": "    @Transactional\n    public void completed("
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentEvents.java",
+        "find": "import org.springframework.stereotype.Component;",
+        "replace": "import org.springframework.stereotype.Component;\nimport org.springframework.transaction.annotation.Transactional;"
+      }
+    ]
+  },
+  {
+    "id": "look/async-not-enabled",
+    "group": "Hidden defects",
+    "title": "`@Async` without `@EnableAsync`",
+    "why": "The method runs on the caller's thread",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-ENABLE-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "notification-service/src/main/java/shop/notifications/OrderPlacedListener.java",
+        "find": "    @RabbitListener(queues",
+        "replace": "    @Async\n    public void remind(String orderId) {\n        System.out.println(\"Reminder for \" + orderId);\n    }\n\n    @RabbitListener(queues"
+      },
+      {
+        "file": "notification-service/src/main/java/shop/notifications/OrderPlacedListener.java",
+        "find": "import org.springframework.stereotype.Component;",
+        "replace": "import org.springframework.scheduling.annotation.Async;\nimport org.springframework.stereotype.Component;"
+      }
+    ]
+  },
+  {
+    "id": "look/scheduled-write",
+    "group": "Hidden defects",
+    "title": "A `@Scheduled` job that writes, without a distributed lock",
+    "why": "Every replica runs it at the same time",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "notes": [
+        "AFG-SCHEDULE-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/StalePayments.java",
+        "create": "package shop.payments;\n\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.scheduling.annotation.EnableScheduling;\nimport org.springframework.scheduling.annotation.Scheduled;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Configuration\n@EnableScheduling\npublic class StalePayments {\n    private final PaymentRepository repository;\n\n    public StalePayments(PaymentRepository repository) {\n        this.repository = repository;\n    }\n\n    @Scheduled(cron = \"0 0 5 * * *\", zone = \"Europe/Kyiv\")\n    @Transactional\n    public void removeStale() {\n        repository.deleteAll();\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "id": "look/no-read-timeout",
+    "group": "Hidden defects",
+    "title": "order-service loses `read-timeout` for OpenFeign",
+    "why": "A slow payment-service holds the threads of order-service",
+    "expect": {
+      "decision": "UNKNOWN",
+      "notes": [
+        "AFG-RESILIENCE-004"
+      ]
+    },
+    "edits": [
+      {
+        "file": "order-service/src/main/resources/application.yml",
+        "find": "            read-timeout: 2000\n",
+        "replace": ""
+      }
+    ]
+  },
+  {
+    "id": "look/kafka-no-error-handler",
+    "group": "Hidden defects",
+    "title": "`KafkaErrorHandling` is deleted in billing-service",
+    "why": "The default handler skips a failing record after 10 attempts",
+    "expect": {
+      "decision": "NO CONTRACT CHANGES",
+      "notes": [
+        "AFG-KAFKA-019"
+      ]
+    },
+    "edits": [
+      {
+        "file": "billing-service/src/main/java/shop/billing/KafkaErrorHandling.java",
+        "delete": true
+      }
+    ]
+  },
+  {
+    "id": "look/unbounded-result",
+    "group": "Hidden defects",
+    "title": "A new `GET /payments/all` answers with `findAll()`",
+    "why": "The answer grows with the table",
+    "expect": {
+      "decision": "REVIEW REQUIRED",
+      "notes": [
+        "AFG-RESILIENCE-005"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "    @GetMapping(\"/{paymentId}/receipt\")",
+        "replace": "    @GetMapping(\"/all\")\n    public List<PaymentView> all() {\n        return payments.all();\n    }\n\n    @GetMapping(\"/{paymentId}/receipt\")"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentController.java",
+        "find": "import jakarta.validation.Valid;\n",
+        "replace": "import jakarta.validation.Valid;\nimport java.util.List;\n"
+      },
+      {
+        "file": "payment-service/src/main/java/shop/payments/PaymentService.java",
+        "find": "    @Transactional\n    public RefundView refund",
+        "replace": "    @Transactional(readOnly = true)\n    public List<PaymentView> all() {\n        return repository.findAll().stream().map(PaymentEntity::toView).toList();\n    }\n\n    @Transactional\n    public RefundView refund"
+      }
+    ]
+  },
+  {
+    "id": "look/liveness-db",
+    "group": "Hidden defects",
+    "title": "The liveness group includes the database",
+    "why": "One database outage restarts every instance",
+    "expect": {
+      "decision": "UNKNOWN",
+      "notes": [
+        "AFG-OPS-001"
+      ]
+    },
+    "edits": [
+      {
+        "file": "payment-service/src/main/resources/application.yml",
+        "find": "spring:\n  application:",
+        "replace": "management:\n  endpoint:\n    health:\n      group:\n        liveness:\n          include: livenessState,db\nspring:\n  application:"
+      }
+    ]
+  }
+]

@@ -15,7 +15,7 @@ python -B -X utf8 suite-support/prepare_project.py --project workspace --output 
 ```
 
 Откройте output как Gradle project, дождитесь import/index, выполните **Problems → Scan Project**
-на clean HEAD. Получите complete HEAD snapshot, затем применяйте одну мутацию
+на clean HEAD. Перед открытием один раз соберите копию: `gradlew.bat classes`, иначе анализ не увидит Kafka и RabbitMQ. Получите complete HEAD snapshot, затем применяйте одну мутацию
 из терминала этой копии. Для каждого другого сценария нужна новая copy/baseline.
 
 - [Архитектура и все 19 Impact-мутаций](../../docs/ARCHITECTURE_WALKTHROUGH_RU.md).

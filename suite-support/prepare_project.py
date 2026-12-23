@@ -5,11 +5,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = ("first-result", "workspace", "api-lab", "mobile-lab", "runtime-evidence", "kafka-profile-lab", "boot-upgrade", "kafka-boot-lab")
+PROJECTS = ("contract-lab", "first-result", "workspace", "api-lab", "mobile-lab", "runtime-evidence", "kafka-profile-lab", "boot-upgrade", "kafka-boot-lab")
 EXCLUDED = {".git", ".gradle", ".idea", ".kotlin", ".expo", "node_modules", "build", "out", "work", "reports", "__pycache__", "android", "ios"}
 
 
@@ -28,7 +29,9 @@ def retarget_document_links(source, destination):
             target = (document.parent / unquote(parsed.path)).resolve()
             if target.is_relative_to(source) or not target.is_relative_to(ROOT):
                 return match[0]
-            url = "https://github.com/lMysticl/ArchVerity-Demo/blob/main/" + quote(target.relative_to(ROOT).as_posix(), safe="/")
+            image = match.start() > 0 and match.string[match.start() - 1] == "!"
+            base = "https://raw.githubusercontent.com/lMysticl/ArchVerity-Demo/main/" if image else "https://github.com/lMysticl/ArchVerity-Demo/blob/main/"
+            url = base + quote(target.relative_to(ROOT).as_posix(), safe="/")
             if parsed.query:
                 url += "?" + parsed.query
             if parsed.fragment:
@@ -65,7 +68,12 @@ def prepare(name, destination):
         "commit", "--quiet", "-m", "QA baseline")
     if git("status", "--porcelain"):
         raise AssertionError("Prepared project must have a clean baseline")
-    return {"project": str(destination), "name": name, "baseline": git("rev-parse", "HEAD")}
+    result = {"project": str(destination), "name": name, "baseline": git("rev-parse", "HEAD")}
+    if name == "contract-lab":
+        # One branch per change, so that Review a Branch works without any script.
+        subprocess.run([sys.executable, "-B", "lab.py", "branches"], cwd=destination, check=True, stdout=subprocess.DEVNULL)
+        result["branches"] = len(git("branch", "--format=%(refname:short)").splitlines()) - 1
+    return result
 
 
 def main():

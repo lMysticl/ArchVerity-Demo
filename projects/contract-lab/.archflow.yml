@@ -1,0 +1,31 @@
+schemaVersion: 1
+project:
+  id: contract-lab
+  displayName: Contract Lab
+analysis:
+  profiles: [default]
+  includeModules: ["*"]
+services:
+  order-service:
+    modules: [order-service, contract-lab.order-service.main]
+  payment-service:
+    modules: [payment-service, contract-lab.payment-service.main]
+    replicas: 3
+  billing-service:
+    modules: [billing-service, contract-lab.billing-service.main]
+  notification-service:
+    modules: [notification-service, contract-lab.notification-service.main]
+  inventory-service:
+    modules: [inventory-service, contract-lab.inventory-service.main]
+  tax-service:
+    aliases: [tax.example.test]
+kafka:
+  defaultCluster: shop
+manifests:
+  - id: tax-api
+    path: contracts/tax-api.yaml
+    service: tax-service
+frontends:
+  - path: web/storefront
+    service: storefront
+    api: payment-service

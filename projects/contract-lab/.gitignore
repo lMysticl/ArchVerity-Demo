@@ -1,0 +1,6 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+__pycache__/
+*.iml
