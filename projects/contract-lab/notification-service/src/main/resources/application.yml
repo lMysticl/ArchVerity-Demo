@@ -1,0 +1,24 @@
+archflow:
+  amqp:
+    cluster: shop
+spring:
+  application:
+    name: notification-service
+  rabbitmq:
+    host: localhost
+    virtual-host: /shop
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 1000
+            read-timeout: 2000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.trusted.packages: shop.*

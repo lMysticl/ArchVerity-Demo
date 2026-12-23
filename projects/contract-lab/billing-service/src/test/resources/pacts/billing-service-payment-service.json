@@ -1,0 +1,21 @@
+{
+  "consumer": { "name": "billing-service" },
+  "provider": { "name": "payment-service" },
+  "interactions": [
+    {
+      "description": "a refund of one payment",
+      "request": {
+        "method": "POST",
+        "path": "/payments/p-1/refund",
+        "headers": { "Content-Type": "application/json" },
+        "body": { "amount": 10, "reason": "customer request" }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": { "refundId": "r-1", "paymentId": "p-1" }
+      }
+    }
+  ],
+  "metadata": { "pactSpecification": { "version": "2.0.0" } }
+}

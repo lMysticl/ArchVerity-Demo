@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: Tax API of an outside provider
+  version: 1.0.0
+paths:
+  /rates/{country}:
+    get:
+      operationId: rate
+      parameters:
+        - name: country
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Rate of one country
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, rate]
+                properties:
+                  country: { type: string }
+                  rate: { type: number }

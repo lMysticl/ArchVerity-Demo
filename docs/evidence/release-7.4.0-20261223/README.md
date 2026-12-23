@@ -25,8 +25,29 @@ The signed package from JetBrains Marketplace was not installed for this run.
 | [boot-upgrade](../../../projects/boot-upgrade/README.md) | Problems → Check Spring Boot 4 Upgrade | 4 wire changes, 4 proven to break | Real mappers: [Boot 3.5.15](wire-boot3.json), [Boot 4.1.1](wire-boot4.json) |
 
 Not run: `kafka-profile-lab`, `api-lab`, `runtime-evidence`, `mobile-lab`, the
-Kafka cases on Boot 3.5 and the `customizer-control` case. `workspace` was imported and mapped (5 services, 25 links); its 19
-mutations were not repeated.
+Kafka cases on Boot 3.5 and the `customizer-control` case.
+
+## Contract lab
+
+[contract-lab](../../../projects/contract-lab/README.md) was prepared with the public command, built with an
+empty Gradle cache (98 s, 119 MB of libraries), imported (26 s) and checked with `python lab.py verify`:
+**50 of 50 answers match, 67 s**. [Answers of the IDE](contract-lab-verify.json).
+
+- Every branch was compiled with JDK 21: the baseline and 50 of 50 changes, main and test classes.
+- On `breaks/pact-response`, `RefundGatewayTest` passes (1 test, 0 failures) while ArchVerity reports the break.
+- The same changes were reviewed as branches with `archverity_review_pr`. With a clean working tree 45 decisions are the same. The branch
+  review could not check `breaks/client-wrong-path`, `breaks/config-context-path`, `breaks/db-liquibase-rename` and
+  `breaks/openapi-field`, and answered Needs review for `breaks/pact-response`. With an uncommitted Kafka edit in the
+  working tree the answer for `passes/kafka-optional-field` changed to Needs review.
+- In the window, a change without a break can still say that services further down the call chain need review.
+- With libraries missing from the project model, `NO CONTRACT CHANGES` was returned for a renamed Kafka topic.
+  `lab.py verify` stops with an explanation in that state.
+
+## Workspace, 19 changes
+
+Applied one by one to [workspace](../../../projects/workspace/README.md) after the import had finished. The answers are
+in the [table of changes](../../ARCHITECTURE_WALKTHROUGH_RU.md#мутации): 7 Breaking, 12 Needs review. For
+eight of the 12 the comparison is incomplete: they change a profile property or the configuration of the analysis itself.
 
 ## What the libraries do
 

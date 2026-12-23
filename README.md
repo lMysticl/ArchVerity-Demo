@@ -21,21 +21,37 @@ two Gradle modules and a Git baseline. Import it and wait for indexing.
 Choose **Preview Fix → Apply Fix**: `long` becomes a nullable `Long`, a missing value
 is `null` instead of a silent `0`, and the answer becomes **No breaking changes found**.
 
-**From this repository.** The command creates a separate project with its own Git history:
+You need Git, JDK 21, Python 3.10+ for the scripts below, and an active Trial or Pro.
+Nothing connects to a server, broker or database.
+
+## Check the plugin on a whole system
+
+The [contract lab](projects/contract-lab/README.md) has five Spring services, a TypeScript
+storefront and the OpenAPI file of an outside provider. 50 small changes cover HTTP, Kafka,
+RabbitMQ, gRPC, Flyway and Liquibase, configuration, Pact and defects that pass the tests.
+Each has a known answer.
 
 ```text
 git clone https://github.com/lMysticl/ArchVerity-Demo.git
 cd ArchVerity-Demo
-python -B -X utf8 suite-support/prepare_project.py --project first-result --output ../archverity-first-demo
+python -B -X utf8 suite-support/prepare_project.py --project contract-lab --output ../contract-lab
+cd ../contract-lab
+.\gradlew classes
 ```
 
-Open `archverity-first-demo` as a Gradle project, then **Problems**. The OpenFeign
-client sends `POST /payments/{paymentId}`, the controller maps `PUT`:
-**HTTP method mismatch**, rule `AFG-HTTP-001`.
-[Steps and repair](projects/first-result/README.md).
+On Linux and macOS the last line is `./gradlew classes`. Open `contract-lab` in IDEA as a Gradle project and wait for the import. Then make one change
+and read **Check → My Changes**, or let the script make all of them and compare the answers:
 
-You need Git, JDK 21, Python 3.10+ for the scripts, and an active Trial or Pro.
-Nothing connects to a server, broker or database.
+```text
+python lab.py apply breaks/kafka-field-removed
+python lab.py reset
+python lab.py verify
+```
+
+[![python lab.py verify makes every change in turn and compares the answers of the running IDE: 50 of 50 match](docs/media/7.4.0/figures/contract-lab.png)](projects/contract-lab/README.md)
+
+The smallest project is [first-result](projects/first-result/README.md): two classes and one
+HTTP method mismatch.
 
 ## Breaking changes by contract
 
@@ -90,13 +106,15 @@ shows both answers on the same code.
 
 | Lab | Use it to inspect |
 | --- | --- |
+| [contract-lab](projects/contract-lab/README.md) | 50 changes with known answers in one system, one Git branch per change |
 | [workspace](docs/ARCHITECTURE_WALKTHROUGH_RU.md) | Service map of HTTP, Kafka and RabbitMQ links, 19 isolated contract changes (guide in Russian) |
 | [kafka-profile-lab](projects/kafka-profile-lab/README.md) | Spring profiles, cluster scope and serializers: 12 cases, including unresolved evidence |
 | [runtime-evidence](projects/runtime-evidence/README.md) | Actuator input and verification reports with explicit provenance |
 | [api-lab](projects/api-lab/README.md) | API Client: HTTP, WebSocket, gRPC, assertions and captures |
 | [mobile-lab](projects/mobile-lab/README.md) | React Native and Expo tools |
 
-These labs keep the version they were recorded with. They were not repeated in full on 7.4.0.
+The contract lab and the 19 workspace changes were run on 7.4.0. The other labs in this table keep
+the version they were recorded with.
 
 ## Install
 

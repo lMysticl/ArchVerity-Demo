@@ -1,0 +1,662 @@
+{
+ "passed": 50,
+ "total": 50,
+ "results": [
+  {
+   "change": "breaks/http-route",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service",
+     "storefront"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-HTTP-003"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-method",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-HTTP-001"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-required-param",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-HTTP-006"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-request-field",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "order-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-response-field",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-json-name",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "storefront"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-field-type",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service",
+     "storefront"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-enum-value",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "order-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/http-empty-body",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-HTTP-006",
+     "AFG-HTTP-009"
+    ]
+   }
+  },
+  {
+   "change": "breaks/client-wrong-path",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "payment-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-HTTP-003"
+    ]
+   }
+  },
+  {
+   "change": "passes/http-optional-field",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "passes/http-response-field-added",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "passes/http-route-expand",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "passes/http-new-endpoint",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "passes/java-rename",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": []
+   }
+  },
+  {
+   "change": "review/discovery-name",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "notification-service"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-HTTP-003"
+    ]
+   }
+  },
+  {
+   "change": "review/validation-narrowed",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "order-service"
+    ],
+    "rollout": "ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "review/collection-element",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "review/config-naming-strategy",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "billing-service",
+     "notification-service",
+     "order-service",
+     "storefront"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002",
+     "AFG-KAFKA-005",
+     "AFG-KAFKA-018"
+    ]
+   }
+  },
+  {
+   "change": "breaks/config-context-path",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-HTTP-003"
+    ]
+   }
+  },
+  {
+   "change": "rollout/both-sides-moved",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "NO_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "breaks/kafka-topic",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service",
+     "notification-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-KAFKA-001",
+     "AFG-KAFKA-002",
+     "AFG-KAFKA-005"
+    ]
+   }
+  },
+  {
+   "change": "breaks/kafka-field-removed",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service",
+     "notification-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-KAFKA-005",
+     "AFG-KAFKA-020"
+    ]
+   }
+  },
+  {
+   "change": "breaks/kafka-listener-stricter",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "payment-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-KAFKA-005"
+    ]
+   }
+  },
+  {
+   "change": "passes/kafka-optional-field",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "review/kafka-group",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "payment-service"
+    ],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "look/kafka-key",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-KAFKA-020"
+    ]
+   }
+  },
+  {
+   "change": "breaks/rabbit-field",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "notification-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-AMQP-003",
+     "AFG-DTO-001"
+    ]
+   }
+  },
+  {
+   "change": "review/rabbit-routing-key",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [
+     "notification-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-AMQP-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/grpc-field-type",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "inventory-service",
+     "order-service"
+    ],
+    "rollout": "NO_ORDER",
+    "notes": [
+     "AFG-GRPC-003"
+    ]
+   }
+  },
+  {
+   "change": "breaks/grpc-unimplemented",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "order-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-GRPC-001",
+     "AFG-GRPC-003"
+    ]
+   }
+  },
+  {
+   "change": "breaks/grpc-streaming",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "order-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-GRPC-003"
+    ]
+   }
+  },
+  {
+   "change": "passes/grpc-new-field",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "breaks/db-drop-column",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "payment-service"
+    ],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "breaks/db-not-null",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "payment-service"
+    ],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "breaks/db-enum-order",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "inventory-service"
+    ],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "breaks/db-liquibase-rename",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "inventory-service"
+    ],
+    "rollout": "NOT_PROVEN",
+    "notes": []
+   }
+  },
+  {
+   "change": "passes/db-nullable-column",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": []
+   }
+  },
+  {
+   "change": "look/db-index-lock",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-DB-001"
+    ]
+   }
+  },
+  {
+   "change": "breaks/openapi-field",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "breaks/pact-response",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "billing-service"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-MOCK-001"
+    ]
+   }
+  },
+  {
+   "change": "breaks/typescript-field",
+   "matches": true,
+   "actual": {
+    "decision": "BREAKING",
+    "consumers": [
+     "storefront"
+    ],
+    "rollout": "ORDER",
+    "notes": [
+     "AFG-DTO-001",
+     "AFG-DTO-002"
+    ]
+   }
+  },
+  {
+   "change": "look/self-invocation",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-TX-002"
+    ]
+   }
+  },
+  {
+   "change": "look/event-in-transaction",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-TX-001"
+    ]
+   }
+  },
+  {
+   "change": "look/async-not-enabled",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-ENABLE-001"
+    ]
+   }
+  },
+  {
+   "change": "look/scheduled-write",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": [
+     "AFG-SCHEDULE-001"
+    ]
+   }
+  },
+  {
+   "change": "look/no-read-timeout",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [],
+    "rollout": "NOT_PROVEN",
+    "notes": [
+     "AFG-RESILIENCE-004"
+    ]
+   }
+  },
+  {
+   "change": "look/kafka-no-error-handler",
+   "matches": true,
+   "actual": {
+    "decision": "NO CONTRACT CHANGES",
+    "consumers": [],
+    "rollout": "NO_CHANGES",
+    "notes": [
+     "AFG-KAFKA-019"
+    ]
+   }
+  },
+  {
+   "change": "look/unbounded-result",
+   "matches": true,
+   "actual": {
+    "decision": "REVIEW REQUIRED",
+    "consumers": [],
+    "rollout": "ANY_ORDER",
+    "notes": [
+     "AFG-RESILIENCE-005"
+    ]
+   }
+  },
+  {
+   "change": "look/liveness-db",
+   "matches": true,
+   "actual": {
+    "decision": "UNKNOWN",
+    "consumers": [],
+    "rollout": "NOT_PROVEN",
+    "notes": [
+     "AFG-OPS-001"
+    ]
+   }
+  }
+ ]
+}
