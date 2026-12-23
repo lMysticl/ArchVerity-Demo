@@ -38,7 +38,7 @@ the prepared project, continue with step 2.
 
    ```text
    cd ../contract-lab
-   gradlew classes
+   .\gradlew classes
    ```
 
    On Linux and macOS: `./gradlew classes`. The first build downloads Gradle and about 120 MB of

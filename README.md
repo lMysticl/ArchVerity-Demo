@@ -36,10 +36,10 @@ git clone https://github.com/lMysticl/ArchVerity-Demo.git
 cd ArchVerity-Demo
 python -B -X utf8 suite-support/prepare_project.py --project contract-lab --output ../contract-lab
 cd ../contract-lab
-gradlew classes
+.\gradlew classes
 ```
 
-Open `contract-lab` in IDEA as a Gradle project and wait for the import. Then make one change
+On Linux and macOS the last line is `./gradlew classes`. Open `contract-lab` in IDEA as a Gradle project and wait for the import. Then make one change
 and read **Check → My Changes**, or let the script make all of them and compare the answers:
 
 ```text

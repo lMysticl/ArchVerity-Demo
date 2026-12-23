@@ -252,7 +252,7 @@ def verify(text, port, report):
     canary = next(item for item in SCENARIOS if item["id"] == CANARY)
     if differences(canary, check(canary)):
         raise LabError("IDEA does not see the libraries of the project yet, so its answers would be wrong. Run "
-                       "'gradlew classes', then Reload All Gradle Projects in the Gradle tool window")
+                       "'gradlew classes' in the project folder, then Reload All Gradle Projects in the Gradle tool window")
     results, started = [], time.monotonic()
     for scenario in chosen:
         actual = check(scenario)
