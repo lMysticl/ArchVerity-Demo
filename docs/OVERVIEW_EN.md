@@ -1,6 +1,7 @@
 # Demonstration projects
 
-Start with the **[ArchVerity 5.8.2 guided tour](PRODUCT_TOUR_EN.md)**: a compiling
+The [main page](../README.md) shows the current version and what was observed with it.
+The **[ArchVerity 5.8.2 guided tour](PRODUCT_TOUR_EN.md)** is an earlier walkthrough: a compiling
 HTTP mismatch, pre-edit Java What-if, actual change review and fix, Boot 4 JSON
 risks, a team report and your coding agent. [Русский маршрут](PRODUCT_TOUR_RU.md).
 

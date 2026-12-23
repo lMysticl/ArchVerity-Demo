@@ -44,21 +44,30 @@ class CurrentProductGuideTest(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.root = Path(self.folder.name)
-        for relative in ("README.md", "docs/PRODUCT_TOUR_EN.md", "docs/PRODUCT_TOUR_RU.md",
+        for relative in ("README.md", "docs/HISTORY.md", "docs/PRODUCT_TOUR_EN.md", "docs/PRODUCT_TOUR_RU.md",
                          "docs/MCP_TOUR_RU.md", "projects/workspace/qa-support/coverage.json"):
             target = self.root / relative
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/relative,target)
 
-    def test_current_guide_keeps_historical_recording_labels(self):
+    def test_current_guides_pass(self):
+        self.assertEqual(19, check_current_product(self.root)["mcp_tools"])
+
+    def test_the_main_page_does_not_send_a_reader_to_an_old_version(self):
         with (self.root/"README.md").open("a",encoding="utf-8") as stream:
-            stream.write("\nHistorical 3.0.4/5.0 recordings used Overview, Review, Architecture and Findings.\n")
-        result=check_current_product(self.root)
-        self.assertEqual(19,result["mcp_tools"])
+            stream.write("\nUse these labs with ArchVerity 5.8.2.\n")
+        with self.assertRaisesRegex(ValueError,"docs/HISTORY.md"):
+            check_current_product(self.root)
 
     def test_reachable_old_version_is_not_a_current_product_tour(self):
         (self.root/"README.md").write_text("# ArchVerity Demo\nEvaluate ArchVerity 5.3.2.\n",encoding="utf-8")
-        with self.assertRaisesRegex(ValueError,"introduction"):
+        with self.assertRaisesRegex(ValueError,"stable version"):
+            check_current_product(self.root)
+
+    def test_the_run_record_stays_linked(self):
+        file = self.root / "README.md"
+        file.write_text(file.read_text(encoding="utf-8").replace("docs/evidence/release-7.4.0-", "docs/evidence/other-"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"run record"):
             check_current_product(self.root)
 
     def test_stale_current_stable_link_does_not_pass(self):

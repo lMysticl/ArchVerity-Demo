@@ -1,0 +1,39 @@
+{
+  "projectName": "Contract impact demo",
+  "generatedAtEpochMs": 1798049807088,
+  "baseIdentity": "CURRENT",
+  "headIdentity": "WHAT-IF",
+  "requestedBase": "WORKING_TREE",
+  "decision": "NO PROVEN BREAKING CHANGE",
+  "canProceed": true,
+  "complete": true,
+  "answer": "The planned edit breaks no analyzed consumer (1 contract change checked). After writing it, call archverity_check_change before committing.",
+  "totalBreaking": 0,
+  "totalUnproven": 0,
+  "breaking": [],
+  "unproven": [],
+  "changedContracts": [
+    "MODIFIED DTO demo.payment.CreatePaymentRequest"
+  ],
+  "nextSteps": [
+    "After writing the edit, call archverity_check_change before committing."
+  ],
+  "truncated": false,
+  "projectRoot": "<project>",
+  "rollout": {
+    "decision": "NOT_PROVEN",
+    "answer": "Order not proven: no service has to wait for another, but the change still has breaking or unproven impacts, or the comparison is incomplete; resolve them and confirm the order with the affected teams.",
+    "waves": [],
+    "steps": [],
+    "expandFirst": [],
+    "cycles": [],
+    "rolloutWindows": [],
+    "proven": false,
+    "truncated": false,
+    "unboundServices": [
+      "order-service",
+      "payment-service"
+    ]
+  },
+  "worthALook": []
+}

@@ -1,26 +1,28 @@
 # ArchVerity Demo: coverage and verification plan
 
-**Target: 7.3.2 Stable.** [Source crosswalk](DEMO_COVERAGE.md) lists 127 registered
-entry points across eight audited registration groups and 62 legacy capability labels still present in source. 115 of
-the registrations have historical lab recipes; 12 now have scoped stable
-supplemental recipes. This is inventory coverage. It is not a count of working
-IDE features, successful tests, Marketplace coverage or production outcomes.
+**Target: 7.4.0 Stable.** The [source crosswalk](DEMO_COVERAGE.md) lists 127 registered
+entry points across eight audited registration groups and 62 legacy capability labels still present in source.
+115 of the registrations have historical lab recipes; 12 have supplemental recipes.
+Six entries were observed in 7.4.0, see the
+[run record of December 23, 2026](evidence/release-7.4.0-20261223/README.md).
+The inventory is not a count of working IDE features, successful tests, Marketplace
+coverage or production outcomes.
 
 ## Start here
 
 If IDEA is already indexed, aim for a short walkthrough: select base/head,
 show the provider route, open the consumer's line, switch to the compatible
 control and show why stale evidence is **NOT CHECKED**. A three-minute recording
-is a target, not a measured claim. Use the [built-in demo](../README.md#start-with-the-built-in-idea-demo)
+is a target, not a measured claim. Use the [built-in demo](../README.md#run-the-first-check)
 first, then [the pinned caller/provider recipe](../projects/spring-pr-evidence/README.md).
 A cold dependency import or license setup can take longer.
 
 | Phase | Work | Current evidence | Done when |
 | --- | --- | --- | --- |
 | 0 · Source parity | Bind registration crosswalk to exact descriptor/enums/MCP and 62 legacy labels, keep historical screenshots dated | Static source check | New or deleted registrations fail drift check; every row has an input and an explicit proof boundary |
-| 1 · Spring | Build the benign two-repo matrix, actually run licensed comparisons, and capture the caller | Git fixture and synthetic policy receipts, no fresh IDEA run | Breaking, compatible, missing, stale and wrong-peer controls have exact evidence |
-| 2 · Kafka and RabbitMQ | Split provider/consumer checks across independently pinned repos; verify Kafka selected profile, cluster identity, serializer and wire payload; Rabbit vhost, exchange/binding/routing and converter controls | Kafka profile/Boot fixture and historical native evidence; Rabbit workspace inputs | Incompatible and compatible controls plus unknown/absent context are recorded; runtime delivery measured separately only when actually run |
-| 3 · Agent and CI | Modern MCP simulate → apply an explicit human-approved edit → check actual HEAD → CI receipt; read-only review must not write source | Historical MCP tours and synthetic receipts | Stable native modern MCP outputs show both controls and unresolved handling; run legacy local separately without claiming MCP |
+| 1 · Spring | Build the benign two-repo matrix, actually run licensed comparisons, and capture the caller | Breaking and compatible branches observed in 7.4.0; missing, stale and wrong-peer controls exist as synthetic policy receipts | All five controls have exact evidence |
+| 2 · Kafka and RabbitMQ | Split provider/consumer checks across independently pinned repos; verify Kafka selected profile, cluster identity, serializer and wire payload; Rabbit vhost, exchange/binding/routing and converter controls | Kafka on Boot 4: removed required field and added optional field observed in 7.4.0; profile cases and history from older versions; Rabbit workspace inputs | Incompatible and compatible controls plus unknown/absent context are recorded; runtime delivery measured separately only when actually run |
+| 3 · Agent and CI | Modern MCP simulate → apply an explicit human-approved edit → check actual HEAD → CI receipt; read-only review must not write source | simulate, check, PR description and branch review answered over MCP in 7.4.0 with breaking and compatible controls; no commit receipt or CI run | Stable native modern MCP outputs show both controls and unresolved handling; run legacy local separately without claiming MCP |
 | 4 · External surfaces | JDK/IDE compatibility, remote/SSH, Split Mode, debugger, RN/Expo on device, encrypted truststores, settings and evidence export | Some historical inputs/native runs; hardware, external environments and license cases unverified at current stable | One owner-approved environment per supported claim, separately record absent and unsupported paths |
 | 5 · Maintain | Review pinned release evidence and new source registrations each release | Static source-bound checker | New classes are mapped, executed results link to run records, capture dates never silently relabelled |
 

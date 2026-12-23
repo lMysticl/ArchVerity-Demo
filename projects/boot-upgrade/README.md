@@ -2,11 +2,17 @@
 
 Two services compile on Spring Boot **3.5.15**. `billing` writes an invoice;
 `orders` reads it into a different record. Changing the JSON defaults can break
-that boundary even when no controller signature changes. ArchVerity **5.3.2**
+that boundary even when no controller signature changes. ArchVerity
 can inspect the supported upgrade risks before you change the dependencies.
 
 [Русский маршрут продукта](../../docs/PRODUCT_TOUR_RU.md#переход-на-spring-boot-4) ·
 [All-lab launch guide](../../docs/DEMO_RUNBOOK_RU.md) · [English tour](../../docs/PRODUCT_TOUR_EN.md)
+
+**Observed with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2:** "4 wire changes, 4 proven to break".
+The real mappers agree: [Boot 3.5.15](../../docs/evidence/release-7.4.0-20261223/wire-boot3.json) writes
+`"status":"PAID","period":"JANUARY"`, [Boot 4.1.1](../../docs/evidence/release-7.4.0-20261223/wire-boot4.json)
+writes `"status":"Paid","period":1`.
+[Run record](../../docs/evidence/release-7.4.0-20261223/README.md)
 
 ## Prepare a separate project
 
@@ -24,10 +30,10 @@ The reproduction pins are intentional; they are not deployment recommendations.
 
 ## Inspect the upgrade before editing
 
-1. In ArchVerity **Overview**, use **Map this project** / refresh the analysis.
-2. Open the HTTP link from `orders` to `billing`. Both sides must resolve to the
+1. Open ArchVerity and wait for the first scan, or choose **Problems → Scan Project**.
+2. In **Map → Links**, open the HTTP link from `orders` to `billing`. Both sides must resolve to the
    source files below; if they do not, inspect import, scope and diagnostics first.
-3. Choose **Check Spring Boot 4 upgrade**. These are the expected four supported
+3. At the end of **Problems**, choose **Check Spring Boot 4 Upgrade**. These are the expected four supported
    risks on the resolved default-mapper pair, not a pre-recorded result:
 
 | Field | What can change | Who is affected |
@@ -37,7 +43,7 @@ The reproduction pins are intentional; they are not deployment recommendations.
 | `quantity` | Billing can send null into an `int` | Upgraded orders rejects null instead of taking zero |
 | `discount` | Billing does not send this record component | Upgraded orders rejects the missing primitive |
 
-Open the source locations and use **Copy for my team** in Overview. The report
+Open the source locations and use **Copy Readiness Report**. The report
 should name the two services, the supported wire risks, locations and limits.
 Record the actual plugin/IDE version and observed result with [RUN_RECORD](../../docs/RUN_RECORD.md).
 If the mapper or route is unproven, retain that reason; do not convert UNKNOWN

@@ -1,6 +1,16 @@
 # Hard contract changes a current-only review can miss
 
-These synthetic source cases target **ArchVerity 6.1.0** in a compatible IntelliJ
+**Repeated with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on December 23, 2026:**
+
+| Case | Answer |
+| --- | --- |
+| 1. Both routes changed | "As written, no deploy order is safe: ship one side backward compatible first." The prepared `--state broken` copy was enough |
+| 2. `DROP COLUMN` | **Breaks a contract used by payment-service**: `V2__drop_total.sql` drops `orders.total`, which `OrderEntity.total` maps in the version being replaced. Without V2 the database break is gone |
+| 3. Kafka history | Not repeated |
+
+[Run record](../../docs/evidence/release-7.4.0-20261223/README.md). The steps below were written for 6.1.0; tab names are current.
+
+These synthetic source cases need a compatible IntelliJ
 IDEA, with JDK 21 and a real active Trial/Pro entitlement. Use a fresh output for
 each preparation command; the helpers refuse existing folders. Neither preparing
 the sources nor a green compilation proves the plugin result. No service,
@@ -12,8 +22,8 @@ before editing**, for all three cases below:
 1. Prepare the clean baseline as described in the case. Open that folder as its
    own Gradle project, select JDK 21 and finish the import of **both modules** and
    indexing. Compile the clean sources with the command at the end of this guide.
-2. With `git status --short` empty, run **Map → Analyze Project**, then check
-   **Changes → HEAD → Current files**. Wait for a complete current result with no
+2. With `git status --short` empty, run **Problems → Scan Project**, then open
+   **Check → My Changes** with **Last commit**. Wait for a complete current result with no
    seeded contract change. This records the exact source/configuration context
    ArchVerity needs for the historical comparison.
 3. Only now make the case's bounded edits. Keep that same project, Git HEAD,
@@ -49,7 +59,7 @@ Complete the native baseline steps above before making these two edits:
 
 Both current sides now use `/v2/payments/{paymentId}`. The current pair still
 matches and compiles. Old client → new provider and new client → old provider do
-not. In **Changes → Details**, inspect the top verdict strip; use
+not. In **Check → Details**, inspect the top verdict strip; use
 **Export review → Copy rollout plan** for the mixed-version explanation. Expected:
 **no deployment order works as written** (`NO_ORDER`), even if ordinary
 current-only contract impacts show no proven breaking change. In the recorded
@@ -107,7 +117,7 @@ Complete the native baseline steps above, then make this change:
    ```
 
 The new entity and migration agree about removing `total`. The new code looks coherent, but
-the version being replaced still maps `total`. **Changes → Details** should show
+the version being replaced still maps `total`. **Check → Details** should show
 **Breaking**, `DB_TABLE`, **Dropped column is still mapped by the previous
 version**, with the migration and historical entity evidence. The new migration
 has Git intent-to-add so its contents remain unstaged while Git reports it as a
@@ -167,7 +177,7 @@ baseline steps above. Then add
 `@JsonProperty(value = "tenant", required = true) String tenant` as a second
 record component to **both** `Event` records, keeping their existing imports.
 Compile, analyze and compare the same HEAD. Current producer → current reader matches;
-**Changes → HEAD → Current files** should be **Breaking** for the old producer
+**Check → My Changes** with **Last commit** should be **Breaking** for the old producer
 shape → the current reader. Capture the historical reason, not merely the current
 DTOs. An empty current Kafka mismatch list does not settle historical readability.
 

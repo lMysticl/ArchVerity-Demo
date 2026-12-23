@@ -1,0 +1,50 @@
+{
+  "classification": "PRODUCT_ASSET",
+  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, and eight 1280x800 frames built from native captures; no audio, account or license data",
+  "recordedAt": "2026-12-23",
+  "pluginVersion": "7.4.0",
+  "ideaVersion": "2026.3.2",
+  "runRecord": "docs/evidence/release-7.4.0-20261223/README.md",
+  "files": {
+    "docs/media/7.4.0/boot4-wire-format.png": {
+      "sha256": "6e17c63ad8cd5cd8c466e589261d38a71f10a6a5740b8b180176d8536fee2e07",
+      "bytes": 225282
+    },
+    "docs/media/7.4.0/breaking-change.gif": {
+      "sha256": "c728c5a9c8f56207b9ff547aae7cc3769963f3ab285fc5ba181ec89300fbe754",
+      "bytes": 1251709
+    },
+    "docs/media/7.4.0/breaking-change.mp4": {
+      "sha256": "308c7cad309c4490318400309e0ec88e546d412bf0f89d4c15eb2d14e0a94b43",
+      "bytes": 563073
+    },
+    "docs/media/7.4.0/breaking-change.png": {
+      "sha256": "5c36a78b6cae046a9f426c8d8721a2d59299b5e5665ebb0c8f6b9cd0eba98932",
+      "bytes": 180610
+    },
+    "docs/media/7.4.0/compatible-fix.png": {
+      "sha256": "d0912d83ce787aa7091696c53e5c2b3b432b5ed3feb99b7f4a6f2791ff422eac",
+      "bytes": 185623
+    },
+    "docs/media/7.4.0/consumer-field-line.png": {
+      "sha256": "1ccb7b4f5e1720053b287156fbe4441b502788feeda341b756fc98eb75865e9e",
+      "bytes": 192430
+    },
+    "docs/media/7.4.0/deploy-order.png": {
+      "sha256": "9561b4094c074274bef9c1213d4abba7c18b4a208a930f181e898bd01a56849a",
+      "bytes": 191386
+    },
+    "docs/media/7.4.0/drop-column.png": {
+      "sha256": "fa8c5744764cefa85486e67585f477538be1801b07e386e859109b7dbf50942a",
+      "bytes": 217303
+    },
+    "docs/media/7.4.0/mcp-verdict.png": {
+      "sha256": "cad1b99f1924ed17fb43337818ae4880c027c42c9403c229263810478e89ba4d",
+      "bytes": 141213
+    },
+    "docs/media/7.4.0/resolved-from-source.png": {
+      "sha256": "88262a325b73f093395e2e74f9f6a69a1428857b0519c617d8154600bf30c932",
+      "bytes": 133549
+    }
+  }
+}

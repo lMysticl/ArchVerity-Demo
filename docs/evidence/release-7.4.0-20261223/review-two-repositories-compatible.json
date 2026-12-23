@@ -1,0 +1,14 @@
+{
+  "decision": "REVIEW REQUIRED",
+  "headline": "Needs review",
+  "canMerge": false,
+  "branch": "compatible",
+  "target": "baseline",
+  "summary": "Needs review. Nothing in this change needs a closer look.",
+  "complete": true,
+  "note": "",
+  "places": [],
+  "more": 0,
+  "markdown": "**Review notes: Needs review** against ` baseline…compatible `\n\nNeeds review. Nothing in this change needs a closer look.\n",
+  "nextStep": "Nothing needs a closer look; say so in the review."
+}

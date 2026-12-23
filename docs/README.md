@@ -1,16 +1,20 @@
 # Документация ArchVerity Demo
 
-**Stable 7.3.2:** [Spring-контракт между двумя Git-репозиториями и свидетельства CI](../projects/spring-pr-evidence/README.md). [Карта покрытия 7.3.2](DEMO_COVERAGE.md) и [план проверок](DEMO_PLAN.md). Старые демонстрации и их результаты ниже относятся только к указанным версиям.
+**Актуальная версия: 7.4.0.** Начните с [главной страницы](../README.md): короткая запись, первая проверка и таблица «контракт → изменение → вердикт». Что именно выполнено на 7.4.0, записано в [протоколе прогона](evidence/release-7.4.0-20261223/README.md) с ответами инструментов.
 
-**Начните с [ArchVerity в картинках](VISUAL_GUIDE_RU.md).** На реальном примере видно, куда нажать, кто пострадает от изменения и как проверить исправление. Для конкретной задачи откройте [полный каталог функций и команд 6.1.3](FEATURE_CATALOG_RU.md).
+| Контракт | Лаборатория | Вердикт 7.4.0 |
+| --- | --- | --- |
+| HTTP-метод, OpenFeign | [first-result](../projects/first-result/README.md) | Breaking, `AFG-HTTP-001` |
+| HTTP между двумя Git-репозиториями | [spring-pr-evidence](../projects/spring-pr-evidence/README.md) | Not safe to merge: 1 break |
+| Порядок выкладки, `DROP COLUMN` при живой старой версии | [hard-cases](../projects/hard-cases/README.md) | No deploy order is safe; Breaking |
+| Kafka payload, Boot 4 | [kafka-boot-lab](../projects/kafka-boot-lab/README.md) | Breaking; совместимый вариант проходит |
+| Переход Spring Boot 3 → 4, Jackson 3 | [boot-upgrade](../projects/boot-upgrade/README.md) | 4 wire changes, 4 proven to break |
 
-[Что нового в 6.1.3 · 6 ноября 2026 года](VISUAL_GUIDE_RU.md#whats-new).
+[Запуск всех лабораторий](DEMO_RUNBOOK_RU.md) описывает подготовку среды и запись результатов. [План проверок](DEMO_PLAN.md) и [сверка зарегистрированных точек входа](DEMO_COVERAGE.md) нужны тому, кто поддерживает набор.
 
-В [маршруте ArchVerity 5.8.2](PRODUCT_TOUR_RU.md) сохранены примеры проверки изменений, исправления и отчёта для команды. [English tour](PRODUCT_TOUR_EN.md).
+## Руководства прежних версий
 
-Начните с [пошаговой инструкции запуска](DEMO_RUNBOOK_RU.md): подготовка среды,
-первый finding, все восемь лабораторий, остановка своих процессов и запись результатов.
-[English overview](OVERVIEW_EN.md) даёт короткое описание проектов.
+Старые названия вкладок и их нынешние места собраны в [HISTORY](HISTORY.md#renamed-tabs). [ArchVerity в картинках](VISUAL_GUIDE_RU.md) снят на 6.1.0–6.1.3, [маршрут](PRODUCT_TOUR_RU.md) и [English tour](PRODUCT_TOUR_EN.md) на 5.8.2.
 
 | Задача | Руководство |
 | --- | --- |
@@ -50,7 +54,7 @@
 входы и подготовленные рецепты; maintainer с исходниками добавляет
 `--plugin-source <source-root> --require-source`.
 Порядок source comparison также описан в
-[README набора](../README.md#полная-проверка).
+[HISTORY](HISTORY.md#maintainer-checks).
 Actual IDEA/device/MCP/remote outcomes записываются по выбранной версии и проекту.
 
 Для воспроизведения маршрута 5.8.2 выбирайте эту версию и поддерживаемую ею IDEA. Для знакомства с интерфейсом 6.1 используйте [руководство со снимками](VISUAL_GUIDE_RU.md).
