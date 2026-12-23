@@ -5,6 +5,8 @@ the OpenFeign caller sends `POST /payments/{paymentId}` and the Spring MVC
 provider accepts `PUT /payments/{paymentId}`. No server, database, Docker,
 credentials, or customer source code is needed.
 
+![PaymentClient.java sends POST, PaymentController.java maps PUT, and ArchVerity reports an HTTP method mismatch](../../docs/media/7.4.0/figures/http-method-mismatch.png)
+
 **Observed with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2:** Problems shows
 **HTTP method mismatch, Breaking**: "OpenFeign calls POST /payments/{paymentId},
 but the resolved candidate set exposes PUT". After the repair the mismatch is gone

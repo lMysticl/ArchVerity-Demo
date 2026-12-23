@@ -2,8 +2,9 @@
 
 **Observed with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2, Boot 4.0:** `remove-required`
 answers **Breaks a contract used by consumer**, "Removed tenant from Event". `add-optional`
-reports no proven breaking change and any deploy order. The other cases and Boot 3.5 were
-last recorded with 5.8.2. [Run record](../../docs/evidence/release-7.4.0-20261223/README.md)
+reports no proven breaking change and any deploy order. `historical-reader` answers
+**Breaks 2 contracts used by 2 services**: old records have no `tenant`. The other case and
+Boot 3.5 were last recorded with 5.8.2. [Run record](../../docs/evidence/release-7.4.0-20261223/README.md)
 
 This is a two-module Java source-analysis sample, compiled
 against real **Spring Boot 3.5.7** or **4.0.0** libraries. No broker, Docker,

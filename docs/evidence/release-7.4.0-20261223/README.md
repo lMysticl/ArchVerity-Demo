@@ -21,11 +21,11 @@ The signed package from JetBrains Marketplace was not installed for this run.
 | [hard-cases, rollout-cycle](../../../projects/hard-cases/README.md) | `archverity_check_change` | "As written, no deploy order is safe: ship one side backward compatible first." | |
 | [hard-cases, migration-old-reader](../../../projects/hard-cases/README.md) | Check → My Changes | Breaks a contract used by payment-service: `V2__drop_total.sql` drops `orders.total` | Without V2 the database break is gone. Two HTTP contracts still need review |
 | [kafka-boot-lab, Boot 4, remove-required](../../../projects/kafka-boot-lab/README.md) | Check → My Changes | Breaks a contract used by consumer: removed `tenant` from `Event` | `add-optional`: NO PROVEN BREAKING CHANGE, any deploy order |
+| [kafka-boot-lab, Boot 4, historical-reader](../../../projects/kafka-boot-lab/README.md) | Check → My Changes | Breaks 2 contracts used by 2 services: old records from the Git-base producer have no `tenant` | `required = false` in the consumer: NO PROVEN BREAKING CHANGE. `required = true` again: BREAKING |
 | [boot-upgrade](../../../projects/boot-upgrade/README.md) | Problems → Check Spring Boot 4 Upgrade | 4 wire changes, 4 proven to break | Real mappers: [Boot 3.5.15](wire-boot3.json), [Boot 4.1.1](wire-boot4.json) |
 
 Not run: `kafka-profile-lab`, `api-lab`, `runtime-evidence`, `mobile-lab`, the
-Kafka cases on Boot 3.5 and the `customizer-control` and `historical-reader`
-cases. `workspace` was imported and mapped (5 services, 25 links); its 19
+Kafka cases on Boot 3.5 and the `customizer-control` case. `workspace` was imported and mapped (5 services, 25 links); its 19
 mutations were not repeated.
 
 ## Raw responses
@@ -35,6 +35,7 @@ The local project path is replaced with `<project>`; nothing else is changed.
 
 - [archverity_check_change, breaking edit](check-change-breaking.json)
 - [archverity_simulate_change, nullable `Long`](simulate-change-nullable.json)
+- [archverity_check_change, Kafka historical reader](check-change-kafka-history.json)
 - [archverity_pr_description](pr-description.json)
 - [archverity_review_pr, breaking branch in two repositories](review-two-repositories-breaking.json)
 - [archverity_review_pr, compatible branch](review-two-repositories-compatible.json)

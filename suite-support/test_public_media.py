@@ -51,7 +51,7 @@ class CurrentMediaBoundaryTest(unittest.TestCase):
 
     def test_every_reviewed_file_passes_and_every_file_is_reviewed(self):
         folder = ROOT / "docs/media/7.4.0"
-        self.assertEqual({f"docs/media/7.4.0/{item.name}" for item in folder.iterdir()}, set(self.manifest["files"]))
+        self.assertEqual({item.relative_to(ROOT).as_posix() for item in folder.rglob("*") if item.is_file()}, set(self.manifest["files"]))
         for relative in self.manifest["files"]:
             with self.subTest(path=relative):
                 check_current_media(relative, (ROOT / relative).read_bytes(), self.manifest)

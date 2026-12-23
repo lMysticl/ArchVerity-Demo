@@ -6,7 +6,7 @@
 | --- | --- |
 | 1. Both routes changed | "As written, no deploy order is safe: ship one side backward compatible first." The prepared `--state broken` copy was enough |
 | 2. `DROP COLUMN` | **Breaks a contract used by payment-service**: `V2__drop_total.sql` drops `orders.total`, which `OrderEntity.total` maps in the version being replaced. Without V2 the database break is gone |
-| 3. Kafka history | Not repeated |
+| 3. Kafka history, Boot 4.0 | **Breaks 2 contracts used by 2 services**: "Old records from the Git-base producer do not satisfy the current consumer: The reader needs 'tenant'." With `required = false` in the consumer: no proven breaking change |
 
 [Run record](../../docs/evidence/release-7.4.0-20261223/README.md). The steps below were written for 6.1.0; tab names are current.
 
@@ -44,6 +44,10 @@ mutations intentionally make that preparation manifest historical; keep actual
 run results separately rather than relabeling it as current evidence.
 
 ## 1. Both routes changed together; no deployment order works
+
+![Old caller with old provider and new caller with new provider find the route. Both mixed pairs return 404](../../docs/media/7.4.0/figures/rollout-matrix.png)
+
+![Details shows two compatible contracts and the line: As written, no deploy order is safe](../../docs/media/7.4.0/figures/no-deploy-order.png)
 
 ```powershell
 python -B -X utf8 suite-support/prepare_hard_case.py --case rollout-cycle --state baseline --output ../hard-rollout
@@ -98,6 +102,8 @@ the same base and scope. The manifest describes the initial prepared state and
 becomes stale after manual edits; record subsequent actual states separately.
 
 ## 2. The new JPA entity agrees with the migration; the old pod does not
+
+![DROP COLUMN total breaks payment-service, because OrderEntity.total maps the column in the version being replaced](../../docs/media/7.4.0/figures/drop-column.png)
 
 ```powershell
 python -B -X utf8 suite-support/prepare_hard_case.py --case migration-old-reader --state baseline --output ../hard-migration
@@ -157,6 +163,8 @@ have been verified. The fixture uses the public
 annotations for source mapping; it does not run Hibernate, Flyway or a database.
 
 ## 3. Current Kafka shapes agree; the new reader rejects the old writer
+
+![Both Event records gain a required tenant field. Old records from the Git-base producer do not satisfy the new consumer](../../docs/media/7.4.0/figures/kafka-history.png)
 
 Use the existing Boot lab's historical-reader case:
 

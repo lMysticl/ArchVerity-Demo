@@ -1,6 +1,6 @@
 {
   "classification": "PRODUCT_ASSET",
-  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, and eight 1280x800 frames built from native captures; no audio, account or license data",
+  "description": "ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on the synthetic demo projects: one captioned recording as MP4 and GIF, eight 1280x800 frames and nine 1440 px figures for articles and guides, built from native captures; no audio, account or license data",
   "recordedAt": "2026-12-23",
   "pluginVersion": "7.4.0",
   "ideaVersion": "2026.3.2",
@@ -37,6 +37,42 @@
     "docs/media/7.4.0/drop-column.png": {
       "sha256": "fa8c5744764cefa85486e67585f477538be1801b07e386e859109b7dbf50942a",
       "bytes": 217303
+    },
+    "docs/media/7.4.0/figures/agent-edits.png": {
+      "sha256": "e0af36b2a49137bed1558098696b21b96a3bdc6e81ef4c1cfb945703c69ea4e1",
+      "bytes": 126017
+    },
+    "docs/media/7.4.0/figures/drop-column.png": {
+      "sha256": "cc9f70ed5e0e63e2551c4fa34956be125af7f5c4ea54d10e3f026d8d80dd46a7",
+      "bytes": 330410
+    },
+    "docs/media/7.4.0/figures/first-check-break.png": {
+      "sha256": "0d9d755a743fc713450d963183e0c318153dc92e6ab83b74b8e0579bc93fe3f8",
+      "bytes": 256271
+    },
+    "docs/media/7.4.0/figures/first-check-fixed.png": {
+      "sha256": "4e158e5d4c2c0dd17aaf371b50674fa2bbf4dbc782a7d8bfe2f53f730a5288ae",
+      "bytes": 130463
+    },
+    "docs/media/7.4.0/figures/http-method-mismatch.png": {
+      "sha256": "995cf481ae6856789c20773f14d2e52f6aec811fcfc2acd82c1b2ef764ed0341",
+      "bytes": 256350
+    },
+    "docs/media/7.4.0/figures/kafka-history.png": {
+      "sha256": "02786b2ef61eca889f1a3a6e961e152fe042137ead57d1ae85ce64a49dcc8ccd",
+      "bytes": 300154
+    },
+    "docs/media/7.4.0/figures/no-deploy-order.png": {
+      "sha256": "3b886a95d8ed405583953d9690fe9efc4505fb27039b517be2a6ffb88a596de1",
+      "bytes": 270110
+    },
+    "docs/media/7.4.0/figures/review-views.png": {
+      "sha256": "90c25a878b914824d676760ce550a37a438431924bd3a93fb66c46b76df699b7",
+      "bytes": 157569
+    },
+    "docs/media/7.4.0/figures/rollout-matrix.png": {
+      "sha256": "3fefda7e4013b577f40a9629c1fbf6e731a9d510d51af56251dd1cbc6330e4e4",
+      "bytes": 161050
     },
     "docs/media/7.4.0/mcp-verdict.png": {
       "sha256": "cad1b99f1924ed17fb43337818ae4880c027c42c9403c229263810478e89ba4d",
