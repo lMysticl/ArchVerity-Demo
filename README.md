@@ -24,11 +24,13 @@ broker or a database.
 **[Start the guided tour →](docs/PRODUCT_TOUR_EN.md)** ·
 **[Пошаговый маршрут на русском →](docs/PRODUCT_TOUR_RU.md)**
 
-**Latest stable: 7.3.2.** Download
-[7.3.2 for modern IntelliJ IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1236751)
+**Latest stable: 7.4.0.** Download
+[7.4.0 for modern IntelliJ IDEA](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241116)
 (builds `253.33813.55–263.*`) or
-[7.3.2-2024.3 for IntelliJ IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1236752)
+[7.4.0-2024.3 for IntelliJ IDEA 2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241117)
 (builds `243.21565.193–243.*`).
+[What changed in 7.4](https://archverity.hashnode.dev/why-spring-contracts-break-between-repositories-while-everything-still-compiles#what-changed-in-archverity-74) ·
+[Which HTTP calls are linked](https://archverity.hashnode.dev/page/documentation#which-http-calls-are-linked).
 [What changed in 6.1.3 (historical; Russian)](docs/VISUAL_GUIDE_RU.md#whats-new).
 The original labs used [5.8.2, modern](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206577)
 and [5.8.2-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity-ai/versions/stable/1206580).
