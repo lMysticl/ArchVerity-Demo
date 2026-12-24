@@ -262,7 +262,7 @@
     "title": "`CreatePayment` gets a nullable `String note`",
     "why": "An old caller omits it, the value is `null`",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -279,7 +279,7 @@
     "title": "`PaymentView` gets `Instant createdAt`",
     "why": "The readers declare `@JsonIgnoreProperties(ignoreUnknown = true)`",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -306,7 +306,7 @@
     "title": "`find` answers on the old and on the new path",
     "why": "The expand step: callers can move one by one",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -323,7 +323,7 @@
     "title": "A new `GET /payments/{paymentId}/history`",
     "why": "Nobody calls it yet",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -360,12 +360,12 @@
     ]
   },
   {
-    "id": "review/discovery-name",
+    "id": "breaks/discovery-name",
     "group": "HTTP",
     "title": "`GET /payments/{paymentId}/receipt` moves to `/payments/receipts/{paymentId}`",
-    "why": "The caller is found through service discovery, so the target address is not proven",
+    "why": "The client names the service, and that service is in the project",
     "expect": {
-      "decision": "UNKNOWN",
+      "decision": "BREAKING",
       "consumers": [
         "notification-service"
       ]
@@ -572,7 +572,7 @@
     "title": "`PaymentCompleted` gets a nullable `String channel`",
     "why": "Listeners ignore or default it",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -765,7 +765,7 @@
     "title": "`ReserveRequest` gets `string warehouse = 3`",
     "why": "Unknown and missing fields are part of proto3",
     "expect": {
-      "decision": "REVIEW REQUIRED"
+      "decision": "NO PROVEN BREAKING CHANGE"
     },
     "edits": [
       {
@@ -884,7 +884,7 @@
     "title": "Flyway adds a nullable `note` column",
     "why": "The running version neither reads nor needs it",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "rollout": "ANY_ORDER"
     },
     "edits": [
@@ -1066,7 +1066,7 @@
     "title": "A `@Scheduled` job that writes, without a distributed lock",
     "why": "Every replica runs it at the same time",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "notes": [
         "AFG-SCHEDULE-001"
       ]
@@ -1121,7 +1121,7 @@
     "title": "A new `GET /payments/all` answers with `findAll()`",
     "why": "The answer grows with the table",
     "expect": {
-      "decision": "REVIEW REQUIRED",
+      "decision": "NO PROVEN BREAKING CHANGE",
       "notes": [
         "AFG-RESILIENCE-005"
       ]

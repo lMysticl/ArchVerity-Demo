@@ -16,9 +16,9 @@ from update_contract_lab import LAB, rendered
 ANSWER_BY_PREFIX = {
     "breaks": {"BREAKING"},
     "review": {"UNKNOWN"},
-    "passes": {"REVIEW REQUIRED", "NO CONTRACT CHANGES"},
+    "passes": {"NO PROVEN BREAKING CHANGE", "NO CONTRACT CHANGES"},
     "rollout": {"REVIEW REQUIRED"},
-    "look": {"NO CONTRACT CHANGES", "REVIEW REQUIRED", "UNKNOWN"},
+    "look": {"NO CONTRACT CHANGES", "NO PROVEN BREAKING CHANGE", "UNKNOWN"},
 }
 
 

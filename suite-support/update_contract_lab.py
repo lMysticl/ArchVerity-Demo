@@ -24,7 +24,7 @@ def answer(scenario):
 def table(scenarios):
     lines = []
     for group, items in groupby(scenarios, key=lambda item: item["group"]):
-        lines += ["", f"### {group}", "", "| Change | What is edited | Why it matters | Answer of 7.4.0 |", "| --- | --- | --- | --- |"]
+        lines += ["", f"### {group}", "", "| Change | What is edited | Why it matters | Answer of 7.5.1 |", "| --- | --- | --- | --- |"]
         lines += [f"| `{item['id']}` | {item['title']} | {item['why']} | {answer(item)} |" for item in items]
     return "\n".join(lines + [""])
 
