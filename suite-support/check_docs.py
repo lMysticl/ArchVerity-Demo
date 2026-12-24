@@ -15,7 +15,10 @@ NAVIGATION = ("README.md", "docs/README.md", "docs/ALL_FUNCTIONS_RU.md",
               "projects/workspace/QA_MATRIX_RU.md", "projects/boot-upgrade/README.md",
               "docs/PRODUCT_TOUR_RU.md", "docs/PRODUCT_TOUR_EN.md",
               "projects/kafka-boot-lab/README.md")
-STABLE_PRODUCT_VERSION = "7.4.0"
+STABLE_PRODUCT_VERSION = "7.5.2"
+STABLE_UPDATE_IDS = ("1241625", "1241626")
+# The recordings and raw responses that README links were made with this version.
+RECORDED_PRODUCT_VERSION = "7.4.0"
 HISTORICAL_TOUR_VERSION = "5.8.2"
 PRIMARY_TABS = {"Changes", "Map", "Problems", "Agents", "Tools"}
 
@@ -24,10 +27,10 @@ def check_current_product(root=ROOT):
     """Reject a reachable guide that still describes the previous product/API."""
     root = Path(root)
     readme = (root / "README.md").read_text(encoding="utf-8")
-    if f"**Latest stable: {STABLE_PRODUCT_VERSION}.**" not in readme or not all(f"/{item})" in readme for item in ("1241116", "1241117")):
+    if f"**Latest stable: {STABLE_PRODUCT_VERSION}.**" not in readme or not all(f"/{item})" in readme for item in STABLE_UPDATE_IDS):
         raise ValueError(f"README stable version and both Marketplace update IDs must match {STABLE_PRODUCT_VERSION}")
-    if "(docs/HISTORY.md)" not in readme or f"docs/evidence/release-{STABLE_PRODUCT_VERSION}-" not in readme:
-        raise ValueError("README must link the run record of the stable version and the page with older recordings")
+    if "(docs/HISTORY.md)" not in readme or f"docs/evidence/release-{RECORDED_PRODUCT_VERSION}-" not in readme:
+        raise ValueError("README must link the current run record and the page with older recordings")
     if HISTORICAL_TOUR_VERSION in readme:
         raise ValueError("README describes the current version; older versions belong to docs/HISTORY.md")
     history = (root / "docs/HISTORY.md").read_text(encoding="utf-8")
