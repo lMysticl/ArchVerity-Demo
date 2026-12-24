@@ -25,6 +25,7 @@ ANSWERS = {
     "BREAKING": "Breaking",
     "UNKNOWN": "Needs review",
     "REVIEW REQUIRED": "No break",
+    "NO PROVEN BREAKING CHANGE": "No break",
     "NO CONTRACT CHANGES": "No contract change",
 }
 # A project whose libraries are still downloading has no Kafka producer in the graph, so this change looks harmless.

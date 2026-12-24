@@ -113,17 +113,17 @@ shows both answers on the same code.
 | [api-lab](projects/api-lab/README.md) | API Client: HTTP, WebSocket, gRPC, assertions and captures |
 | [mobile-lab](projects/mobile-lab/README.md) | React Native and Expo tools |
 
-The contract lab and the 19 workspace changes were run on 7.4.0. The other labs in this table keep
-the version they were recorded with.
+The contract lab carries the answers of 7.5.2. The 19 workspace changes were run on 7.4.0. The other labs
+in this table keep the version they were recorded with.
 
 ## Install
 
-**Latest stable: 7.4.0.** Paid plugin with a 14-day trial.
+**Latest stable: 7.5.2.** Paid plugin with a 14-day trial.
 
 | IntelliJ IDEA | Package | Difference |
 | --- | --- | --- |
-| 2025.3.6.1–2026.3 | [7.4.0](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241116), builds `253.33813.55–263.*` | Everything above |
-| 2024.3 | [7.4.0-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241117), builds `243.21565.193–243.*` | Local analysis, without MCP tools and the IDE commit check |
+| 2025.3.6.1–2026.3 | [7.5.2](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241625), builds `253.33813.55–263.*` | Everything above |
+| 2024.3 | [7.5.2-2024.3](https://plugins.jetbrains.com/plugin/34234-archverity--spring-microservice-contract-checker/versions/stable/1241626), builds `243.21565.193–243.*` | Local analysis, without MCP tools and the IDE commit check |
 
 ## Documentation
 

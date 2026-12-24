@@ -48,8 +48,9 @@ the prepared project, continue with step 2.
    and indexing finish. **Check → My Changes** says **No edits to check yet**,
    **Problems** says **No problems found**, **Map** shows 7 services.
 
-Do not skip the build. While libraries are missing, ArchVerity 7.4.0 does not see
-the Kafka and RabbitMQ producers and can call a breaking change harmless.
+Do not skip the build. While libraries are missing, ArchVerity does not see the Kafka
+and RabbitMQ producers. 7.5.2 then answers **Needs review** and names the library it
+could not find; 7.4.0 could call a breaking change harmless.
 
 ## Try one change
 
@@ -76,13 +77,11 @@ makes the change, `git stash --include-untracked` takes it back.
 
 Every change is also a local branch with the same name. Choose **Check → Review a
 Branch**, for example `breaks/http-enum-value` into `main`. Your files stay as they are.
-Run `python lab.py reset` first: in 7.4.0 edits that are not committed can change the answer
-for a branch.
+Edits that are not committed do not change the answer for a branch.
 
-In 7.4.0 five breaking changes need **My Changes**. The branch review answers that it
-could not check `breaks/client-wrong-path`, `breaks/config-context-path`,
-`breaks/db-liquibase-rename` and `breaks/openapi-field`, and marks
-`breaks/pact-response` as **Needs review**.
+Since 7.5.2 a branch gets the same answer as the same change under **My Changes**. In 7.4.0
+`breaks/client-wrong-path`, `breaks/config-context-path`, `breaks/db-liquibase-rename`,
+`breaks/openapi-field` and `breaks/pact-response` needed **My Changes**.
 
 ## Check all answers
 
@@ -104,7 +103,7 @@ The first part of the name is the expected answer.
 | --- | --- |
 | `breaks/` | **Breaking**, with the services that stop working |
 | `review/` | **Needs review**: the code does not prove the break, and the answer says what is missing |
-| `passes/` | No break. With more than two services 7.4.0 can still ask to review services further down the call chain |
+| `passes/` | No break. 7.4.0 also asked to review services further down the call chain |
 | `rollout/` | The new versions match, but no deploy order is safe |
 | `look/` | The contract holds. A note under **Problems** names a defect that tests rarely catch |
 
@@ -112,7 +111,7 @@ The first part of the name is the expected answer.
 
 ### HTTP
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/http-route` | `GET /payments/{paymentId}` moves to `/payments/by-id/{paymentId}` | `RestClient` in billing-service and the storefront still call the old path: 404 | **Breaks** billing-service, storefront |
 | `breaks/http-method` | `@PostMapping("/{paymentId}/refund")` becomes `@PutMapping` | `RestTemplate.postForObject` in billing-service gets 405 | **Breaks** billing-service |
@@ -129,26 +128,26 @@ The first part of the name is the expected answer.
 | `passes/http-route-expand` | `find` answers on the old and on the new path | The expand step: callers can move one by one | No break |
 | `passes/http-new-endpoint` | A new `GET /payments/{paymentId}/history` | Nobody calls it yet | No break |
 | `passes/java-rename` | `PaymentView.amount` is renamed to `total` with `@JsonProperty("amount")` | The JSON stays the same | No break |
-| `review/discovery-name` | `GET /payments/{paymentId}/receipt` moves to `/payments/receipts/{paymentId}` | The caller is found through service discovery, so the target address is not proven | **Needs review** for notification-service |
+| `breaks/discovery-name` | `GET /payments/{paymentId}/receipt` moves to `/payments/receipts/{paymentId}` | The client names the service, and that service is in the project | **Breaks** notification-service |
 | `review/validation-narrowed` | `@Size(max = 64)` on `customerId` becomes `@Size(max = 36)` | Values the previous version accepted can now be rejected; whether callers send them is not in the code | **Needs review** for order-service |
 | `review/collection-element` | `PaymentSummary.amount` becomes `total`, an element of `List<PaymentSummary>` | The link to the caller is proven, which element properties it reads is not | **Needs review** for billing-service |
 
 ### Configuration
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `review/config-naming-strategy` | One line of YAML: `spring.jackson.property-naming-strategy: SNAKE_CASE` | Every multi-word JSON name of the service changes, no Java file does | **Needs review** for billing-service, notification-service, order-service, storefront |
 | `breaks/config-context-path` | One line of YAML: `server.servlet.context-path: /api` | Every route moves under `/api`. The consumer Pact proves the break, the other callers need review | **Breaks** billing-service |
 
 ### Rollout
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `rollout/both-sides-moved` | `GET /payments/{paymentId}` moves to `/payments/by-id/{paymentId}` in the controller and in both callers | The new versions match. During a rolling deployment one side is still old | No break, **no deploy order is safe** |
 
 ### Kafka
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/kafka-topic` | The producer sends to `payments.completed.v2` | Both listeners keep reading `payments.completed` | **Breaks** billing-service, notification-service |
 | `breaks/kafka-field-removed` | `orderId` leaves `PaymentCompleted` | `orderId` is `required = true` in both listeners | **Breaks** billing-service, notification-service |
@@ -159,14 +158,14 @@ The first part of the name is the expected answer.
 
 ### RabbitMQ
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/rabbit-field` | `customerEmail` leaves `OrderPlaced` | `OrderNotice.customerEmail` is `required = true` | **Breaks** notification-service |
 | `review/rabbit-routing-key` | The routing key becomes `orders.placed` | No declared binding matches it. A binding made on the broker is not visible in the code | **Needs review** for notification-service |
 
 ### gRPC
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/grpc-field-type` | `ReserveRequest.quantity` changes from `int32` to `string` | Another wire type under the same field number | **Breaks** inventory-service, order-service |
 | `breaks/grpc-unimplemented` | `StockEndpoint` no longer overrides `reserve` | The code compiles, the generated base class answers `UNIMPLEMENTED` | **Breaks** order-service |
@@ -175,7 +174,7 @@ The first part of the name is the expected answer.
 
 ### Database
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/db-drop-column` | Flyway `DROP COLUMN currency`, the field leaves the entity too | The version being replaced still selects and inserts `currency` | **Breaks** payment-service |
 | `breaks/db-not-null` | Flyway adds `channel VARCHAR(16) NOT NULL` without a default | `INSERT` of the running version does not name the column | **Breaks** payment-service |
@@ -186,7 +185,7 @@ The first part of the name is the expected answer.
 
 ### Outside contracts
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `breaks/openapi-field` | `rate` is renamed to `percentage` in the OpenAPI file of an outside service | `TaxClient.TaxRate` requires `rate` | **Breaks** billing-service |
 | `breaks/pact-response` | `refundId` leaves `RefundView` | The consumer Pact of billing-service expects it. `RefundGatewayTest` stays green: its stub still answers with `refundId` | **Breaks** billing-service |
@@ -194,7 +193,7 @@ The first part of the name is the expected answer.
 
 ### Hidden defects
 
-| Change | What is edited | Why it matters | Answer of 7.4.0 |
+| Change | What is edited | Why it matters | Answer of 7.5.2 |
 | --- | --- | --- | --- |
 | `look/self-invocation` | `createAll` calls `create` of its own class | The call bypasses the Spring proxy, `@Transactional` on `create` does not apply | Note `AFG-TX-002` |
 | `look/event-in-transaction` | `PaymentEvents.completed` becomes `@Transactional` | The send does not roll back with the database: an event about a payment that does not exist stays in the topic | Note `AFG-TX-001` |
@@ -219,8 +218,11 @@ The first part of the name is the expected answer.
 
 ## Limits
 
-- All sources are synthetic. The answers were recorded with ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2
-  on Linux, [see the record](../../docs/evidence/release-7.4.0-20261223/README.md#contract-lab).
+- All sources are synthetic. With ArchVerity 7.4.0 in IntelliJ IDEA 2026.3.2 on Linux all 50 answers of that
+  version matched, [see the record](../../docs/evidence/release-7.4.0-20261223/README.md#contract-lab). The picture
+  above shows that run.
+- A build of the 7.5.2 sources in IDEA 2025.3.6.1 on Linux matched 45 of 50 on December 24, 2026. The other five
+  name the TypeScript storefront, and that IDE ran without the JavaScript plugin.
 - The TypeScript client is read only with the bundled JavaScript plugin.
 - An answer describes the source code. It does not observe a running system.
 

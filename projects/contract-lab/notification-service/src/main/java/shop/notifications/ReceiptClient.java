@@ -4,7 +4,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-// Found through service discovery: the address is not in the code, so the link stays inferred.
+// Found through service discovery: the address is not in the code, the name of the service is.
 @FeignClient(name = "payment-service", path = "/payments")
 public interface ReceiptClient {
     @GetMapping("/{paymentId}/receipt")

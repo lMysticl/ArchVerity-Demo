@@ -1,7 +1,7 @@
 # Earlier recordings and maintainer checks
 
-The [main page](../README.md) covers ArchVerity 7.4.0. This page keeps the
-material recorded with older versions and the checks a maintainer runs.
+The [main page](../README.md) covers ArchVerity 7.5.2; its recordings show 7.4.0. This page keeps
+the material recorded with older versions and the checks a maintainer runs.
 
 ## Older guides and videos
 

@@ -73,7 +73,7 @@ class CurrentProductGuideTest(unittest.TestCase):
     def test_stale_current_stable_link_does_not_pass(self):
         file = self.root / "README.md"
         text = file.read_text(encoding="utf-8")
-        file.write_text(text.replace("/1241116)", "/1236751)"), encoding="utf-8")
+        file.write_text(text.replace("/1241625)", "/1236751)"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "stable version"):
             check_current_product(self.root)
 
