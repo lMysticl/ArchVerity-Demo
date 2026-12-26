@@ -108,6 +108,7 @@ shows both answers on the same code.
 | --- | --- |
 | [contract-lab](projects/contract-lab/README.md) | 50 changes with known answers in one system, one Git branch per change |
 | [workspace](docs/ARCHITECTURE_WALKTHROUGH_RU.md) | Service map of HTTP, Kafka and RabbitMQ links, 19 isolated contract changes (guide in Russian) |
+| [stale-mocks](projects/stale-mocks/README.md) | A consumer's test double still answers with a field the provider renamed: the test passes, the real call loses the value |
 | [kafka-profile-lab](projects/kafka-profile-lab/README.md) | Spring profiles, cluster scope and serializers: 12 cases, including unresolved evidence |
 | [runtime-evidence](projects/runtime-evidence/README.md) | Actuator input and verification reports with explicit provenance |
 | [api-lab](projects/api-lab/README.md) | API Client: HTTP, WebSocket, gRPC, assertions and captures |
