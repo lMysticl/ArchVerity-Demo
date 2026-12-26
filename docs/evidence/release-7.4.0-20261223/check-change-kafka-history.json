@@ -1,0 +1,259 @@
+{
+  "projectName": "Spring Boot Kafka source proof",
+  "generatedAtEpochMs": 1798051823651,
+  "baseIdentity": "HEAD@d14771ed64a3",
+  "headIdentity": "WORKTREE@d14771ed64a3",
+  "requestedBase": "HEAD",
+  "decision": "BREAKING",
+  "canProceed": false,
+  "complete": true,
+  "answer": "Do not merge yet: 2 consumer impacts would break (consumer, producer). Apply the fixes, then check again.",
+  "totalBreaking": 2,
+  "totalUnproven": 0,
+  "breaking": [
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.boot.consumer.Event",
+      "surface": "DTO",
+      "change": "MODIFIED",
+      "problem": "Old records require a compatible Kafka reader",
+      "reason": "Old records from the Git-base producer do not satisfy the current consumer: The reader needs 'tenant'. The sender's schema has no matching field. Check retention, replay and DLT windows; the Git base is one historical writer, not complete broker history.",
+      "consumerService": "producer",
+      "consumerLocation": {
+        "path": "producer/src/main/java/demo/boot/producer/Publisher.java",
+        "line": 12,
+        "column": 9,
+        "symbol": "publish"
+      },
+      "changedLocation": {
+        "path": "consumer/src/main/java/demo/boot/consumer/Event.java",
+        "line": 5,
+        "column": 15,
+        "symbol": "demo.boot.consumer.Event"
+      },
+      "fix": "Make `tenant` optional with a default, or update producer to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "tenant"
+      ],
+      "fixIsConditional": false,
+      "documented": false,
+      "consumerFix": "In producer, start sending ` tenant ` from ` publish ` at ` producer/src/main/java/demo/boot/producer/Publisher.java:12 ` before consumer requires it.",
+      "trace": {
+        "files": [
+          {
+            "path": "consumer/src/main/java/demo/boot/consumer/Event.java",
+            "line": 5,
+            "sha256": "f9eb930092e90712bc73f83861f32963268ddf73b84614ccf438e91324cf3cf1"
+          },
+          {
+            "path": "producer/src/main/java/demo/boot/producer/Publisher.java",
+            "line": 12,
+            "sha256": "216e7968ee2d252ef87d62c0d8555d055926d8bf948cbf93c855f73592dbca81"
+          }
+        ],
+        "link": "contract Changed contract",
+        "assumptions": [],
+        "versions": [
+          "consumer: Spring Boot 4.0.0, Spring Framework 7.0.1, Jackson 3 3.0.2, Spring for Apache Kafka 4.0.0, Apache Kafka clients 4.1.1",
+          "producer: Spring Boot 4.0.0, Spring Framework 7.0.1, Jackson 3 3.0.2, Spring for Apache Kafka 4.0.0, Apache Kafka clients 4.1.1"
+        ],
+        "rules": [
+          "AFG-DTO-001"
+        ],
+        "analyzer": "ArchVerity 7.4.0"
+      }
+    },
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.boot.producer.Event",
+      "surface": "DTO",
+      "change": "MODIFIED",
+      "problem": "Old records require a compatible Kafka reader",
+      "reason": "Old records from the Git-base producer do not satisfy the current consumer: The reader needs 'tenant'. The sender's schema has no matching field. Check retention, replay and DLT windows; the Git base is one historical writer, not complete broker history.",
+      "consumerService": "consumer",
+      "consumerLocation": {
+        "path": "consumer/src/main/java/demo/boot/consumer/Listener.java",
+        "line": 9,
+        "column": 17,
+        "symbol": "receive"
+      },
+      "changedLocation": {
+        "path": "producer/src/main/java/demo/boot/producer/Event.java",
+        "line": 5,
+        "column": 15,
+        "symbol": "demo.boot.producer.Event"
+      },
+      "fix": "Make `tenant` optional with a default, or update consumer to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "tenant"
+      ],
+      "fixIsConditional": false,
+      "documented": false,
+      "consumerFix": "In consumer, start sending ` tenant ` from ` receive ` at ` consumer/src/main/java/demo/boot/consumer/Listener.java:9 ` before producer requires it.",
+      "trace": {
+        "files": [
+          {
+            "path": "producer/src/main/java/demo/boot/producer/Event.java",
+            "line": 5,
+            "sha256": "50b06cad03340cdaf9a045e9d0ea60f3b62a55e12972ec2e992df6889c28b006"
+          },
+          {
+            "path": "consumer/src/main/java/demo/boot/consumer/Listener.java",
+            "line": 9,
+            "sha256": "be55ac902e87845d9a1aa1a43c394247581415663114887cf2794a70c2424b2a"
+          }
+        ],
+        "link": "contract Changed contract",
+        "assumptions": [],
+        "versions": [
+          "producer: Spring Boot 4.0.0, Spring Framework 7.0.1, Jackson 3 3.0.2, Spring for Apache Kafka 4.0.0, Apache Kafka clients 4.1.1",
+          "consumer: Spring Boot 4.0.0, Spring Framework 7.0.1, Jackson 3 3.0.2, Spring for Apache Kafka 4.0.0, Apache Kafka clients 4.1.1"
+        ],
+        "rules": [
+          "AFG-DTO-001"
+        ],
+        "analyzer": "ArchVerity 7.4.0"
+      }
+    }
+  ],
+  "unproven": [],
+  "changedContracts": [
+    "MODIFIED DTO demo.boot.consumer.Event",
+    "MODIFIED DTO demo.boot.producer.Event"
+  ],
+  "nextSteps": [
+    "Make `tenant` optional with a default, or update producer to send it first.",
+    "Make `tenant` optional with a default, or update consumer to send it first.",
+    "Call archverity_check_change again after changing the code."
+  ],
+  "truncated": false,
+  "groups": [
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.boot.consumer.Event",
+      "items": 1,
+      "consumerServices": [
+        "producer"
+      ],
+      "consumerServicesTruncated": false,
+      "fix": "Make `tenant` optional with a default, or update producer to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "tenant"
+      ],
+      "fixIsConditional": false
+    },
+    {
+      "verdict": "BREAKING",
+      "contract": "demo.boot.producer.Event",
+      "items": 1,
+      "consumerServices": [
+        "consumer"
+      ],
+      "consumerServicesTruncated": false,
+      "fix": "Make `tenant` optional with a default, or update consumer to send it first.",
+      "fixKind": "MAKE_OPTIONAL",
+      "fixFields": [
+        "tenant"
+      ],
+      "fixIsConditional": false
+    }
+  ],
+  "projectRoot": "<project>",
+  "rollout": {
+    "decision": "NO_ORDER",
+    "answer": "As written, no deploy order is safe: ship one side backward compatible first. After that: 1. consumer + producer.",
+    "waves": [
+      [
+        "consumer",
+        "producer"
+      ]
+    ],
+    "steps": [
+      {
+        "first": "consumer",
+        "then": "producer",
+        "basis": "BREAKS",
+        "firstNeedsChange": false,
+        "firstMust": [
+          "start sending `tenant`"
+        ]
+      },
+      {
+        "first": "producer",
+        "then": "consumer",
+        "basis": "BREAKS",
+        "firstNeedsChange": false,
+        "firstMust": [
+          "start sending `tenant`"
+        ]
+      }
+    ],
+    "expandFirst": [],
+    "cycles": [
+      [
+        "consumer",
+        "producer"
+      ]
+    ],
+    "rolloutWindows": [],
+    "proven": false,
+    "truncated": false,
+    "repositories": [
+      {
+        "root": ".",
+        "baseRevision": "HEAD",
+        "baseCommit": "d14771ed64a362dc3992c0c960a48007e86b1209",
+        "headCommit": "d14771ed64a362dc3992c0c960a48007e86b1209",
+        "services": [
+          "consumer",
+          "producer"
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "name": "EXPAND",
+        "services": [
+          "consumer",
+          "producer"
+        ],
+        "action": "Introduce a version accepting both old and new contracts; retain the previous route or payload shape.",
+        "completionEvidence": "Check the expanded provider with the old and new consumers, including mixed-version payloads, against the recorded repository bases."
+      },
+      {
+        "name": "MIGRATE",
+        "services": [
+          "consumer",
+          "producer"
+        ],
+        "action": "Move consumers to the new contract while the expanded provider supports both versions.",
+        "completionEvidence": "Owners confirm the consumer versions actually deployed, and check external consumers, retained Kafka records and rollback paths."
+      },
+      {
+        "name": "CONTRACT",
+        "services": [
+          "consumer",
+          "producer"
+        ],
+        "action": "Remove the old contract only in a later reviewed change.",
+        "completionEvidence": "Obtain owner evidence that no deployed or external consumer, retained record or rollback version needs the old contract; absence in this scan alone is insufficient."
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "root": ".",
+      "baseRevision": "HEAD",
+      "baseCommit": "d14771ed64a362dc3992c0c960a48007e86b1209",
+      "headCommit": "d14771ed64a362dc3992c0c960a48007e86b1209",
+      "services": [
+        "consumer",
+        "producer"
+      ]
+    }
+  ],
+  "worthALook": []
+}

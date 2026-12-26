@@ -1,0 +1,11 @@
+{
+  "decision": "BREAKING",
+  "headline": "Not safe to merge",
+  "canProceed": false,
+  "comparedWith": "HEAD",
+  "changedContracts": 1,
+  "breaking": 1,
+  "unknown": 0,
+  "markdown": "## Contract check: Not safe to merge\n\n1 contract changed: 1 breaks another service. Fix them or ship a compatible step first.\n\n### What changes for other services\n\n- **Breaks** for ` order-service `: ` demo.payment.CreatePaymentRequest ` — HTTP request contract drift\n\n### Deploy order\n\n**Deploy in this order:** 1. ` order-service ` → 2. ` payment-service `.\n\n### Who to ask\n\n- order-service owners: ` order-service `\n\n### Checks before merge\n\n- [ ] HTTP request contract drift: Exercise the previous payload with missing and null values where the baseline allowed them; verify the receiving contract.\n\n### Changelog\n\n- Changed ` demo.payment.CreatePaymentRequest ` in ` payment-service `\n\nCompared ` HEAD ` (` b14ff15e398d `) with the current files. Local static analysis; services outside the analysed workspace are not checked.\n\n---\nChecked by ArchVerity · 1 contract · 1 breaking · 0 to review\n",
+  "nextStep": "Call archverity_check_change for the fixes; after fixing, call archverity_pr_description again."
+}

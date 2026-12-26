@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package shop.stock;
+
+option java_package = "shop.stock";
+option java_multiple_files = true;
+
+service Stock {
+  rpc Reserve (ReserveRequest) returns (ReserveReply);
+  rpc Release (ReleaseRequest) returns (ReleaseReply);
+}
+
+message ReserveRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReserveReply {
+  bool reserved = 1;
+}
+
+message ReleaseRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReleaseReply {
+  bool released = 1;
+}

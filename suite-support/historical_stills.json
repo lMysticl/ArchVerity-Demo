@@ -1,0 +1,197 @@
+{
+  "baseline": "8e30d53",
+  "files": {
+    "docs/media/hard-cases-6.1.0/kafka-history-breaking.jpg": {
+      "bytes": 120049,
+      "sha256": "dd00b5bb659eafc80325a9c86b3e6fa746f52c26f8d8d564d2ce7473ffeccf64"
+    },
+    "docs/media/hard-cases-6.1.0/kafka-history-compatible.jpg": {
+      "bytes": 94928,
+      "sha256": "3e12b6dec2e3faeaa2235bbd33b78e5d6050119e40c1e703310f0c683c9759eb"
+    },
+    "docs/media/hard-cases-6.1.0/migration-drop-deferred.jpg": {
+      "bytes": 111531,
+      "sha256": "6d2e4809d7fd31c805e8f3d7709a0cc4351340cd4074c6abbeec855e5df0260e"
+    },
+    "docs/media/hard-cases-6.1.0/migration-old-reader-breaking.jpg": {
+      "bytes": 115170,
+      "sha256": "7c86c2edd7e9a4098780ec951396e88fe7aa6b30f3df5cff265dba4eab5a1440"
+    },
+    "docs/media/hard-cases-6.1.0/rollout-expanded-review.jpg": {
+      "bytes": 140738,
+      "sha256": "d12042e23ebb6743ec684226974fc054e560a9eb608392890bfddec5fe06d5b3"
+    },
+    "docs/media/hard-cases-6.1.0/rollout-no-order.jpg": {
+      "bytes": 141100,
+      "sha256": "85a8d698baf451a64c14f10039e4392d5cb9afc4a026bc50a711e9056dcf2e69"
+    },
+    "docs/media/marketplace-gallery/demo-missing-priority.png": {
+      "bytes": 219204,
+      "sha256": "983e1cb73dc402698c695f06f5f39510d2aa95e9717395549a1c06412ce035b3"
+    },
+    "docs/media/marketplace-gallery/demo-priority-fixed.png": {
+      "bytes": 146106,
+      "sha256": "4cd0d018e318b955df4904d565a053f68f87011dbf413766b0185b7a42a9349a"
+    },
+    "docs/media/visual-guide-6.1.0/agent-connect.png": {
+      "bytes": 364947,
+      "sha256": "c13ebb1c1c69bee36c655d850feacafeb338db412bc64701931967e054afb04c"
+    },
+    "docs/media/visual-guide-6.1.0/agents-history.png": {
+      "bytes": 193661,
+      "sha256": "afe3e3b910eb5ae83cb82432d913ee1d348d661666bc2a245265bc44e3b6c541"
+    },
+    "docs/media/visual-guide-6.1.0/agents-more.png": {
+      "bytes": 26343,
+      "sha256": "fd65805bbe7f159995a97b6d9ddbb110ed7e4f31e38de0694545a3ad9ac8f112"
+    },
+    "docs/media/visual-guide-6.1.0/boot-upgrade.png": {
+      "bytes": 110906,
+      "sha256": "87202428a72f2e45624e5632d146bec4dbd849588e6f9fb30d5aea89d5493e6e"
+    },
+    "docs/media/visual-guide-6.1.0/changes-more.png": {
+      "bytes": 50754,
+      "sha256": "45848e23ec75afd7731e2dc2ca23fdc65e60a85054cd53702460a3bef9510e16"
+    },
+    "docs/media/visual-guide-6.1.0/changes-summary.png": {
+      "bytes": 217746,
+      "sha256": "4dc7af3afba86ba5c6e214cd8f4d9c72714b05097014808999e5a969f154051b"
+    },
+    "docs/media/visual-guide-6.1.0/commit-guard.png": {
+      "bytes": 354926,
+      "sha256": "38ce3049dd960ef5751bae0071b45b4a02a29385f9edf177456144bf5607adb9"
+    },
+    "docs/media/visual-guide-6.1.0/comparison-details.png": {
+      "bytes": 193780,
+      "sha256": "4679ea50cfc56e23b44b9395e74e498f5e444d901b9c02a4516083669bb4b792"
+    },
+    "docs/media/visual-guide-6.1.0/details-evidence.png": {
+      "bytes": 294652,
+      "sha256": "54e1f053257dd8505c7c752e8142eb38c68d3869014e87cfda2f4d27a7c2b34b"
+    },
+    "docs/media/visual-guide-6.1.0/details-list.png": {
+      "bytes": 203643,
+      "sha256": "cba45aceb77918b4b6ac2b56209a1f6322594a063a988368bf56e11a353af795"
+    },
+    "docs/media/visual-guide-6.1.0/details-source.png": {
+      "bytes": 301892,
+      "sha256": "be7c716dc2d3a55d3b880e516803bba0f0dd8f500f8c7e37c39aa952da82344b"
+    },
+    "docs/media/visual-guide-6.1.0/editor-caller.png": {
+      "bytes": 148348,
+      "sha256": "e4b8936a28ecc0f4b4fdfe7780fbe94d8b2cbde79040702825eb5208eac222b9"
+    },
+    "docs/media/visual-guide-6.1.0/export-menu.png": {
+      "bytes": 82237,
+      "sha256": "9eef77396cb60fdc4df3005a5671dbc210ebedcff14dc3306b14282243e5b4ba"
+    },
+    "docs/media/visual-guide-6.1.0/jackson-replay.png": {
+      "bytes": 328542,
+      "sha256": "b005689c41d553c96325310588cb89d3addaa3b13ce5cffe22f97345c57f4008"
+    },
+    "docs/media/visual-guide-6.1.0/kafka-history-breaking.png": {
+      "bytes": 247474,
+      "sha256": "0ca4664962e543614d378e872e39684f009697aa2e51fbb732297ed152771879"
+    },
+    "docs/media/visual-guide-6.1.0/kafka-history-compatible.png": {
+      "bytes": 114197,
+      "sha256": "253cf3b1dbb020d9fac800356e9b4194a5529af5477a13022a9e1e9c5b1453fb"
+    },
+    "docs/media/visual-guide-6.1.0/map-graph.png": {
+      "bytes": 423201,
+      "sha256": "5cff6fddd73db83147ffc4c456364eab73c81150ef40465a0afdda0cf23d804d"
+    },
+    "docs/media/visual-guide-6.1.0/map-kafka.png": {
+      "bytes": 313540,
+      "sha256": "334b28f27ed77fe7451f3f9dbecaaad65d4b7f52810c89898d69f2ceb6ee5c78"
+    },
+    "docs/media/visual-guide-6.1.0/map-links.png": {
+      "bytes": 319371,
+      "sha256": "9580c9a37bb5cff3babbd5c8ef03ae05b0a81df76963f3f22d666105d22ea761"
+    },
+    "docs/media/visual-guide-6.1.0/map-list.png": {
+      "bytes": 417216,
+      "sha256": "69942e842454336364e03274d61e8064c51424ac5fa0d4227a68759a0a19903b"
+    },
+    "docs/media/visual-guide-6.1.0/migration-drop-deferred.png": {
+      "bytes": 196429,
+      "sha256": "0511c91a4bce0eece8d09957b1a8242628dfcdbafd9280bb12df72f7510e443c"
+    },
+    "docs/media/visual-guide-6.1.0/problems-timeout.png": {
+      "bytes": 279419,
+      "sha256": "0ead24408fd2784c8951564e4f5062cddfd341c0dc4f23a621dae2e0a5e8c686"
+    },
+    "docs/media/visual-guide-6.1.0/project-dependencies.png": {
+      "bytes": 250722,
+      "sha256": "5baa5b87ea5555838956e027adae686134f499a8f48841a35f0631460ac9240b"
+    },
+    "docs/media/visual-guide-6.1.0/rollout-expanded-review.png": {
+      "bytes": 264556,
+      "sha256": "ef3e5486e7e073e5bc90b1c409420cedb8ac0ffc7c2857edb999be5b270f374a"
+    },
+    "docs/media/visual-guide-6.1.0/rollout-no-order.png": {
+      "bytes": 266627,
+      "sha256": "f05c7149e7398ee982d3b91207fb0bdaa5855bea1852015506e578e99248f368"
+    },
+    "docs/media/visual-guide-6.1.0/settings-assistant.png": {
+      "bytes": 124532,
+      "sha256": "8a045e4bdda42e24a7f9d7b703ba88853d1efd5b889db91ece68d3d49c77f8d1"
+    },
+    "docs/media/visual-guide-6.1.0/start-menu.png": {
+      "bytes": 131804,
+      "sha256": "f8a059eefe7e69ea4eab42d164e6e664fb57de3d126a77245a4d9c9bb73025e1"
+    },
+    "docs/media/visual-guide-6.1.0/tool-ansible.png": {
+      "bytes": 167030,
+      "sha256": "a5550b841f27285e04804f08ac5a0b5c09886e410c157ff303d0058d3668f1ca"
+    },
+    "docs/media/visual-guide-6.1.0/tool-api-protocol.png": {
+      "bytes": 165377,
+      "sha256": "8649b94daf2b931f681442e692010b880b4c60cf56141b8e3d132a09069f705b"
+    },
+    "docs/media/visual-guide-6.1.0/tool-api-scenarios.png": {
+      "bytes": 217738,
+      "sha256": "0b54beaae4d7b10813e4231894915bf5aee42c25e1192e58a53d0a040ab3b13e"
+    },
+    "docs/media/visual-guide-6.1.0/tool-api.png": {
+      "bytes": 169301,
+      "sha256": "f9a57e076a5de82fc433ec0a5074353426d0cb05b612e679459ebd5fca34c4f3"
+    },
+    "docs/media/visual-guide-6.1.0/tool-icons.png": {
+      "bytes": 273855,
+      "sha256": "4b7101547803c7bfa902bf0b43e254cacc392efef4d86e36ab9aa88485df78be"
+    },
+    "docs/media/visual-guide-6.1.0/tool-keystore.png": {
+      "bytes": 147147,
+      "sha256": "83300bbdbd700a612ec22273976b5bdf3d51118134d040e842c605507ab29294"
+    },
+    "docs/media/visual-guide-6.1.0/tool-logs.png": {
+      "bytes": 137604,
+      "sha256": "5615c676b9097cc81cde6e3d75afefe7a486b4a34cb3b5480e10b7e09c28c9d5"
+    },
+    "docs/media/visual-guide-6.1.0/tool-mybatis.png": {
+      "bytes": 136197,
+      "sha256": "aba5ac0221cff83577bafc318319101941752464ee52aa8a7ffb4d8a9401d1f7"
+    },
+    "docs/media/visual-guide-6.1.0/tool-react.png": {
+      "bytes": 156607,
+      "sha256": "2df275da04712e2d93aa89bf8953afcd5c1c7bb7a38b4f0c6709d85352f35459"
+    },
+    "docs/media/visual-guide-6.1.0/tool-shell.png": {
+      "bytes": 158677,
+      "sha256": "326c1c5dd9acf082a31fc67a2fc40b6b0f538a579902b3ed7dfde64c543c0681"
+    },
+    "docs/media/visual-guide-6.1.0/tool-spring.png": {
+      "bytes": 165514,
+      "sha256": "bb84c9ad13d7288ea6b2aae967593a5481d43360a9de11438460154ca3f980ed"
+    },
+    "docs/media/visual-guide-6.1.0/tools-directory.png": {
+      "bytes": 242183,
+      "sha256": "b60ed15e058f75d8b38c7f71360f1f8329b5d4a23349d007cdd570b92ba7ff20"
+    },
+    "docs/media/visual-guide-6.1.0/what-if.png": {
+      "bytes": 146995,
+      "sha256": "af0acfda48e1ff2410c119c89e856303a372f673550848eb6aacabb897500988"
+    }
+  }
+}

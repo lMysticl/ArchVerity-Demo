@@ -1,0 +1,22 @@
+{
+  "decision": "BREAKING",
+  "headline": "Not safe to merge",
+  "canMerge": false,
+  "branch": "breaking",
+  "target": "baseline",
+  "summary": "Not safe to merge: 1 break.",
+  "complete": true,
+  "note": "",
+  "places": [
+    {
+      "kind": "BREAKS",
+      "headline": "Breaks order-service: PUT /payments",
+      "path": "payments/src/main/java/demo/PaymentController.java",
+      "line": 6,
+      "comment": "` PUT /payments `: HTTP method mismatch. ` order-service ` uses it at ` OrdersClient.java:6 `. Suggestion: Keep the previous method and path working \\(add the new route alongside\\) until order-service migrates."
+    }
+  ],
+  "more": 0,
+  "markdown": "**Review notes: Not safe to merge** against ` baseline…breaking `\n\n1. **Breaks order-service: PUT /payments** (` PaymentController.java:6 `)\n   ` PUT /payments `: HTTP method mismatch. ` order-service ` uses it at ` OrdersClient.java:6 `. Suggestion: Keep the previous method and path working \\(add the new route alongside\\) until order-service migrates.\n",
+  "nextStep": "Show the places in order and offer the comments; the reviewer decides what to post."
+}
