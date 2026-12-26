@@ -95,6 +95,33 @@ the project open in IDEA 2025.3.6.1 or later and **Settings → Tools → MCP Se
 Enable MCP Server**. Pass another port with `--port`, and a part of a name or group to
 check fewer: `python lab.py verify kafka`. The exit code is `0` when all answers match.
 
+## Try another reviewer on the same changes
+
+The branch names, this README and `scenarios.json` contain the answers. A reviewer that reads the repository would
+find them. `blind.py` makes a copy without them:
+
+```text
+python blind.py make ../shop
+```
+
+The copy has `main` and `change-01` to `change-50` in a shuffled order. Give each branch to the reviewer as a pull
+request into `main`, or as a diff to a colleague, and fill `shop-sheet.csv`, which lies next to the copy:
+
+| Column | What to write |
+| --- | --- |
+| `says` | `breaks`: another service or the running version stops working. `unsure`: it may, the code does not prove it. `defect`: the contract holds, the change has another problem. `safe`: nothing to say |
+| `services` | The services on the other side it names, separated by commas |
+| `place`, `minutes` | For you: the file and line it gives, and the time until the answer |
+
+```text
+python blind.py score ../shop ../shop-sheet.csv
+```
+
+The score counts right, partly right and missed answers, and false alarms on the changes that are safe. We wrote the
+lab for ArchVerity, so a high score of ArchVerity here is expected. It shows what kinds of changes a reviewer sees, not
+how often they happen in your code. Some hosted reviewers do not allow their customers to publish such results: read
+the terms before you share a score.
+
 ## The changes
 
 The first part of the name is the expected answer.
